@@ -169,12 +169,29 @@
         </button>
       </header>
 
+      <!-- Offline Banner -->
+      <div id="offline-banner" class="hidden bg-rose-600 text-white text-[11px] font-bold px-4 py-2 flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+        <span>No Internet Connection — Please check your network</span>
+      </div>
+
       <!-- Main Content -->
       <main class="flex-1 overflow-y-auto px-4 pt-4 pb-28 no-scrollbar">
 
         <!-- TAB 1: HOME -->
         <section id="page-home" class="space-y-4 animate-view">
           <div class="bg-white rounded-[26px] p-5 border border-teal-900/5 shadow-[0_8px_30px_rgba(15,118,110,0.06)]">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold text-slate-700">Wallet Overview</span>
+              <button id="home-refresh-btn" onclick="manualRefreshDashboard()" class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200/70 text-[11px] font-bold hover:bg-teal-100/70 active:scale-95 transition flex items-center gap-1 disabled:opacity-50">
+                <svg id="home-refresh-icon" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                <span>Sync</span>
+              </button>
+            </div>
             <div class="grid grid-cols-2 gap-3">
               <div class="rounded-2xl p-4 bg-gradient-to-br from-teal-50 via-emerald-50/70 to-white border border-teal-100">
                 <div class="flex items-center justify-between mb-2">
@@ -201,6 +218,63 @@
               </div>
             </div>
           </div>
+
+          <!-- Idle Deposit Balance Reminder Card -->
+          <div id="home-idle-deposit-card" class="hidden bg-gradient-to-r from-teal-50 via-emerald-50/80 to-white border border-teal-200/80 rounded-[24px] p-4 flex items-center justify-between gap-3 shadow-sm">
+            <div class="min-w-0">
+              <p id="home-idle-title" class="text-xs font-extrabold text-teal-900 truncate">Balance Ready to Invest</p>
+              <p id="home-idle-subtitle" class="text-[11px] font-semibold text-teal-700 mt-0.5 truncate">Activate a VIP plan & earn daily</p>
+            </div>
+            <button onclick="navigate('vip')" class="px-4 py-2 rounded-full bg-gradient-to-r from-teal-600 to-emerald-500 text-white text-xs font-extrabold shadow-sm shadow-teal-600/20 active:scale-95 transition shrink-0">
+              Activate VIP
+            </button>
+          </div>
+
+          <!-- Deposit Rewards Card with Progress -->
+          <button onclick="openRewardsPage()"
+            class="w-full bg-white border border-amber-200/80 rounded-[24px] p-4 shadow-sm hover:border-amber-300 active:scale-[0.99] transition text-left">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-400 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-500/20 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-900">Rewards</h3>
+                  <p id="home-rewards-subtitle" class="text-xs font-semibold text-amber-600 mt-0.5 truncate">Earn up to Rs. 30,000 Bonus</p>
+                </div>
+              </div>
+              <span id="home-rewards-pill" class="px-5 py-2.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200/80 shrink-0">
+                Open
+              </span>
+            </div>
+            <div class="mt-3 w-full h-1.5 rounded-full bg-amber-100/80 overflow-hidden">
+              <div id="home-rewards-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </button>
+
+          <!-- Spin & Win Card -->
+          <button onclick="openSpinPage()"
+            class="w-full bg-white border border-violet-200/80 rounded-[24px] p-4 flex items-center justify-between shadow-sm hover:border-violet-300 active:scale-[0.99] transition text-left">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-600 flex items-center justify-center text-white shadow-md shadow-violet-500/20 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h3 class="text-sm font-bold text-slate-900">Spin &amp; Win</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px] font-extrabold">Rs. 30</span>
+                </div>
+                <p class="text-xs font-semibold text-violet-600 mt-0.5 truncate">Win up to Rs. 500 Instant Cash!</p>
+              </div>
+            </div>
+            <span class="px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-purple-600 text-white text-xs font-bold shadow-sm shadow-violet-500/20 shrink-0">
+              Play
+            </span>
+          </button>
 
           <!-- WhatsApp Channel Card -->
           <a href="https://whatsapp.com/channel/0029VbERz0X5Ejy5LurirF22" target="_blank" rel="noopener noreferrer"
@@ -231,12 +305,191 @@
           </div>
         </section>
 
+        <!-- REWARDS PAGE (OPENED FROM HOME) -->
+        <section id="page-rewards" class="hidden space-y-4 animate-view">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <button onclick="backFromRewards()" class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 shadow-xs active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+              </button>
+              <h2 class="text-lg font-extrabold text-slate-900">Deposit Rewards</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-bold text-amber-700">18 Milestones</span>
+          </div>
+
+          <div class="bg-gradient-to-r from-teal-600 to-emerald-500 rounded-[26px] p-5 text-white shadow-lg shadow-teal-600/20">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100 block mb-1">Total Success Deposits</span>
+                <p id="rewards-total-deposited" class="font-display text-2xl font-extrabold">Rs. 0.00</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+                </svg>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mt-4 pt-3.5 border-t border-white/20 text-xs">
+              <div class="bg-white/10 rounded-xl px-3 py-2">
+                <span class="text-[10px] font-semibold text-teal-100 block">Claimed Tiers</span>
+                <span id="rewards-claimed-count" class="font-display text-sm font-extrabold">0 / 18</span>
+              </div>
+              <div class="bg-white/10 rounded-xl px-3 py-2">
+                <span class="text-[10px] font-semibold text-teal-100 block">Rewards Earned</span>
+                <span id="rewards-earned-total" class="font-display text-sm font-extrabold">Rs. 0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-[20px] px-4 py-3 border border-teal-900/5 shadow-xs flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-600">1-time bonus on new <strong class="text-teal-700">Success</strong> deposits.</span>
+            <span id="rewards-sync-badge" class="hidden px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-[10px] font-bold shrink-0">Syncing...</span>
+          </div>
+
+          <!-- 1-Click Claim All Rewards Card -->
+          <div id="rewards-claim-all-card" class="hidden bg-white rounded-[24px] p-4 border border-teal-200/80 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p id="rewards-ready-title" class="text-xs font-extrabold text-slate-900 truncate">0 Rewards Ready</p>
+                <p id="rewards-ready-subtitle" class="text-[11px] font-bold text-teal-700 mt-0.5 truncate">Rs. 0.00 Claimable</p>
+              </div>
+            </div>
+            <button id="rewards-claim-all-btn" onclick="claimAllRewards()"
+              class="px-4 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-500 text-white text-xs font-extrabold shadow-md shadow-teal-600/20 hover:opacity-95 active:scale-95 transition shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
+              Claim All
+            </button>
+          </div>
+
+          <div id="rewards-list" class="space-y-3"></div>
+        </section>
+
+        <!-- SPIN & WIN PAGE (OPENED FROM HOME) -->
+        <section id="page-spin" class="hidden space-y-4 animate-view">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <button onclick="backFromSpin()" class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 shadow-xs active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+              </button>
+              <h2 class="text-lg font-extrabold text-slate-900">Spin &amp; Win</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-violet-50 border border-violet-200 text-xs font-extrabold text-violet-700">Rs. 30 / Spin</span>
+          </div>
+
+          <!-- Balances Strip -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-xs">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Deposit Balance</span>
+              <p id="spin-deposit-balance" class="font-display text-base font-extrabold text-slate-900 mt-0.5">Rs. 0.00</p>
+            </div>
+            <div class="bg-gradient-to-br from-teal-50 to-white rounded-2xl p-3.5 border border-teal-200/70 shadow-xs">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 block">Earning Balance</span>
+              <p id="spin-earning-balance" class="font-display text-base font-extrabold text-teal-700 mt-0.5">Rs. 0.00</p>
+            </div>
+          </div>
+
+          <!-- Wheel Card (10 Slices) -->
+          <div class="bg-white rounded-[28px] p-5 border border-teal-900/5 shadow-sm flex flex-col items-center">
+            <div class="relative w-64 h-64 aspect-square shrink-0 mb-5">
+              <!-- Top Pointer -->
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md pointer-events-none">
+                <svg class="w-7 h-7 text-rose-600" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 20L4 6h16z" />
+                </svg>
+              </div>
+
+              <!-- Perfect Round Outer Ring -->
+              <div class="w-full h-full aspect-square rounded-full p-2 bg-gradient-to-br from-amber-300 via-teal-400 to-violet-500 shadow-xl">
+                <!-- Rotating 10-Slice SVG Wheel -->
+                <div id="spin-wheel" class="w-full h-full rounded-full overflow-hidden border-4 border-white bg-white shadow-inner"
+                  style="transition: transform 3.8s cubic-bezier(0.17, 0.67, 0.12, 0.99);">
+                  <svg viewBox="0 0 200 200" class="w-full h-full block">
+                    <path d="M100,100 L100,0 A100,100 0 0,1 158.78,19.10 Z" fill="#f1f5f9" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L158.78,19.10 A100,100 0 0,1 195.11,69.10 Z" fill="#ccfbf1" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L195.11,69.10 A100,100 0 0,1 195.11,130.90 Z" fill="#fef3c7" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L195.11,130.90 A100,100 0 0,1 158.78,180.90 Z" fill="#e0f2fe" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L158.78,180.90 A100,100 0 0,1 100,200 Z" fill="#fce7f3" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L100,200 A100,100 0 0,1 41.22,180.90 Z" fill="#f1f5f9" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L41.22,180.90 A100,100 0 0,1 4.89,130.90 Z" fill="#d1fae5" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L4.89,130.90 A100,100 0 0,1 4.89,69.10 Z" fill="#ffedd5" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L4.89,69.10 A100,100 0 0,1 41.22,19.10 Z" fill="#ede9fe" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M100,100 L41.22,19.10 A100,100 0 0,1 100,0 Z" fill="#fde68a" stroke="#ffffff" stroke-width="1.5"/>
+
+                    <g font-family="Outfit, sans-serif" font-weight="800" font-size="10" text-anchor="middle">
+                      <text x="100" y="33" fill="#64748b" transform="rotate(18 100 100)">Rs. 0</text>
+                      <text x="100" y="33" fill="#115e59" transform="rotate(54 100 100)">Rs. 10</text>
+                      <text x="100" y="33" fill="#92400e" transform="rotate(90 100 100)">Rs. 50</text>
+                      <text x="100" y="33" fill="#075985" transform="rotate(126 100 100)">Rs. 15</text>
+                      <text x="100" y="33" fill="#9d174d" transform="rotate(162 100 100)">Rs. 200</text>
+                      <text x="100" y="33" fill="#64748b" transform="rotate(198 100 100)">Rs. 0</text>
+                      <text x="100" y="33" fill="#065f46" transform="rotate(234 100 100)">Rs. 20</text>
+                      <text x="100" y="33" fill="#9a3412" transform="rotate(270 100 100)">Rs. 100</text>
+                      <text x="100" y="33" fill="#5b21b6" transform="rotate(306 100 100)">Rs. 25</text>
+                      <text x="100" y="33" fill="#be123c" transform="rotate(342 100 100)">Rs. 500</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Centered Hub -->
+              <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white border-4 border-teal-600 shadow-lg flex items-center justify-center z-10 pointer-events-none">
+                <span class="font-display text-[10px] font-extrabold text-teal-700">SPIN</span>
+              </div>
+            </div>
+
+            <!-- Spin Result Banner -->
+            <div id="spin-result-box" class="hidden w-full mb-4 px-4 py-3 rounded-2xl border text-center text-xs font-extrabold"></div>
+
+            <button id="spin-start-btn" onclick="startPaidSpin()"
+              class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white text-sm font-extrabold shadow-lg shadow-violet-500/25 hover:opacity-95 active:scale-[0.99] transition disabled:opacity-50 disabled:cursor-not-allowed">
+              Spin Now — Rs. 30
+            </button>
+            <p class="text-[11px] font-semibold text-slate-400 mt-2.5 text-center">
+              Fee Rs. 30 from Earning Balance • Winnings go directly to Earning Balance
+            </p>
+          </div>
+
+          <!-- Local Recent Spins -->
+          <div class="bg-white rounded-[24px] p-4 border border-teal-900/5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">Recent Spins</h3>
+            <div id="spin-recent-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
         <!-- TAB 2: TASK -->
         <section id="page-task" class="hidden space-y-4 animate-view">
           <div class="flex items-center justify-between px-1">
             <h2 class="text-lg font-extrabold text-slate-900">Daily Tasks</h2>
             <span id="task-count-badge" class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200/60 text-xs font-bold">0 Active</span>
           </div>
+
+          <!-- 1-Click Claim All Card -->
+          <div id="task-claim-all-card" class="hidden bg-white rounded-[24px] p-4 border border-teal-200/80 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-teal-600/20 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p id="task-ready-title" class="text-xs font-extrabold text-slate-900 truncate">0 Tasks Ready</p>
+                <p id="task-ready-subtitle" class="text-[11px] font-bold text-teal-700 mt-0.5 truncate">Rs. 0.00 Claimable</p>
+              </div>
+            </div>
+            <button id="task-claim-all-btn" onclick="claimAllTasks()"
+              class="px-4 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-500 text-white text-xs font-extrabold shadow-md shadow-teal-600/20 hover:opacity-95 active:scale-95 transition shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
+              Claim All
+            </button>
+          </div>
+
           <div id="task-list" class="space-y-3"></div>
         </section>
 
@@ -435,6 +688,12 @@
                 </button>
               </div>
             </div>
+            <button onclick="shareOnWhatsApp()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-xs font-extrabold shadow-md shadow-emerald-500/20 hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5L2 22l5.156-1.344c1.469.797 3.141 1.219 4.875 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.031-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.328.031.531-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.188.297.813 1.328 1.734 2.156 1.203 1.063 2.203 1.391 2.5 1.547.297.156.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.406-.25.672-.156.281.094 1.766.828 2.063.984.297.156.5.219.578.344.078.141.078.797-.172 1.5z"/>
+              </svg>
+              Share on WhatsApp (13% Instant Bonus)
+            </button>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -507,6 +766,25 @@
                 </svg>
               </div>
               <span class="text-sm font-extrabold text-slate-900">History</span>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </button>
+
+          <button onclick="openGuideModal()" class="w-full bg-white rounded-[22px] p-4 border border-teal-900/5 shadow-sm flex items-center justify-between hover:border-teal-300 active:scale-[0.99] transition">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                </svg>
+              </div>
+              <div class="text-left">
+                <span class="text-sm font-extrabold text-slate-900 block">Help & Rules Guide</span>
+                <span class="text-[11px] font-semibold text-slate-400">Deposit, Withdraw, VIP & Rewards Info</span>
+              </div>
             </div>
             <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -688,37 +966,58 @@
           </div>
 
           <p class="text-[11px] font-medium text-emerald-800 leading-relaxed">
-            First send the amount (Minimum Rs. 20) to the Easypaisa account above, then enter your Amount, Transaction ID (3–15 digits), and Sender Account Number below.
+            Send payment above first, then enter details below.
           </p>
         </div>
+
+        <!-- VIP Shortfall Auto-Fill Hint -->
+        <div id="deposit-vip-hint" class="hidden mb-3.5 bg-teal-50 border border-teal-200 rounded-2xl px-3.5 py-2.5 text-[11px] font-bold text-teal-800"></div>
 
         <!-- Pending Deposit Lock Banner -->
         <div id="deposit-pending-banner" class="hidden mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
           <h4 class="text-xs font-extrabold text-amber-900">Deposit Locked (Pending)</h4>
           <p id="deposit-pending-text" class="text-[11px] font-medium text-amber-800 mt-0.5 leading-relaxed">
-            You already have a Pending deposit request. You cannot submit another deposit until it becomes Success or Rejected.
+            Wait for your Pending deposit to become Success or Rejected.
           </p>
         </div>
 
-        <!-- Quick Amounts -->
+        <!-- Quick Amounts with Bonus Tags -->
         <div class="grid grid-cols-3 gap-2 mb-4">
-          <button type="button" onclick="setDepositAmount(20)" class="dep-quick-btn py-2 rounded-xl bg-[#f7faf9] border border-slate-200 text-xs font-bold text-slate-700 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed">Rs. 20</button>
-          <button type="button" onclick="setDepositAmount(60)" class="dep-quick-btn py-2 rounded-xl bg-[#f7faf9] border border-slate-200 text-xs font-bold text-slate-700 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed">Rs. 60</button>
-          <button type="button" onclick="setDepositAmount(150)" class="dep-quick-btn py-2 rounded-xl bg-[#f7faf9] border border-slate-200 text-xs font-bold text-slate-700 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed">Rs. 150</button>
-          <button type="button" onclick="setDepositAmount(750)" class="dep-quick-btn py-2 rounded-xl bg-[#f7faf9] border border-slate-200 text-xs font-bold text-slate-700 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed">Rs. 750</button>
-          <button type="button" onclick="setDepositAmount(1500)" class="dep-quick-btn py-2 rounded-xl bg-[#f7faf9] border border-slate-200 text-xs font-bold text-slate-700 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed">Rs. 1,500</button>
-          <button type="button" onclick="setDepositAmount(10000)" class="dep-quick-btn py-2 rounded-xl bg-[#f7faf9] border border-slate-200 text-xs font-bold text-slate-700 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed">Rs. 10,000</button>
+          <button type="button" onclick="setDepositAmount(20)" class="dep-quick-btn py-2 px-1 rounded-xl bg-[#f7faf9] border border-slate-200 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-center">
+            <span class="block text-xs font-extrabold text-slate-800">Rs. 20</span>
+            <span class="block text-[9px] font-bold text-slate-400">VIP-01</span>
+          </button>
+          <button type="button" onclick="setDepositAmount(50)" class="dep-quick-btn py-2 px-1 rounded-xl bg-[#f7faf9] border border-slate-200 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-center">
+            <span class="block text-xs font-extrabold text-slate-800">Rs. 50</span>
+            <span class="block text-[9px] font-bold text-emerald-600">+Rs. 5 Bonus</span>
+          </button>
+          <button type="button" onclick="setDepositAmount(150)" class="dep-quick-btn py-2 px-1 rounded-xl bg-[#f7faf9] border border-slate-200 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-center">
+            <span class="block text-xs font-extrabold text-slate-800">Rs. 150</span>
+            <span class="block text-[9px] font-bold text-emerald-600">+Rs. 15 Bonus</span>
+          </button>
+          <button type="button" onclick="setDepositAmount(350)" class="dep-quick-btn py-2 px-1 rounded-xl bg-[#f7faf9] border border-slate-200 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-center">
+            <span class="block text-xs font-extrabold text-slate-800">Rs. 350</span>
+            <span class="block text-[9px] font-bold text-emerald-600">+Rs. 30 Bonus</span>
+          </button>
+          <button type="button" onclick="setDepositAmount(1000)" class="dep-quick-btn py-2 px-1 rounded-xl bg-[#f7faf9] border border-slate-200 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-center">
+            <span class="block text-xs font-extrabold text-slate-800">Rs. 1,000</span>
+            <span class="block text-[9px] font-bold text-emerald-600">+Rs. 81 Bonus</span>
+          </button>
+          <button type="button" onclick="setDepositAmount(5000)" class="dep-quick-btn py-2 px-1 rounded-xl bg-[#f7faf9] border border-slate-200 hover:border-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-center">
+            <span class="block text-xs font-extrabold text-slate-800">Rs. 5,000</span>
+            <span class="block text-[9px] font-bold text-emerald-600">+Rs. 356 Bonus</span>
+          </button>
         </div>
 
         <form onsubmit="handleDeposit(event)" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (Rs.) — Minimum Rs. 20</label>
-            <input type="number" id="deposit-amount" min="20" step="0.01" required placeholder="Minimum Rs. 20"
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (Min Rs. 20)</label>
+            <input type="number" id="deposit-amount" min="20" step="0.01" required placeholder="Min Rs. 20"
               class="w-full px-4 py-3 rounded-2xl bg-[#f7faf9] border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50 disabled:cursor-not-allowed" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Transaction ID (TID — 3 to 15 Digits)</label>
-            <input type="text" id="deposit-tid" required minlength="3" maxlength="15" inputmode="numeric" pattern="[0-9]{3,15}" placeholder="Enter 3–15 digit TID"
+            <label class="block text-xs font-semibold text-slate-600 mb-1">TID (3–15 Digits)</label>
+            <input type="text" id="deposit-tid" required minlength="3" maxlength="15" inputmode="numeric" pattern="[0-9]{3,15}" placeholder="3–15 digit TID"
               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 15)"
               class="w-full px-4 py-3 rounded-2xl bg-[#f7faf9] border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50 disabled:cursor-not-allowed" />
           </div>
@@ -775,6 +1074,117 @@
       </div>
     </div>
 
+    <!-- Deposit Confirmation Modal -->
+    <div id="deposit-confirm-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs px-5">
+      <div class="bg-white w-full max-w-sm rounded-[26px] p-5 shadow-2xl animate-view">
+        <div class="flex items-center gap-3 mb-3.5">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Confirm Deposit</h3>
+            <p class="text-[11px] font-medium text-slate-500">Verify details before submit</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#f7faf9] border border-slate-200/80 p-3.5 space-y-2 mb-3 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 font-semibold">Method</span>
+            <span class="font-extrabold text-slate-900">Easypaisa</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 font-semibold">Amount</span>
+            <span id="confirm-dep-amount" class="font-display font-extrabold text-emerald-700"></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 font-semibold">TID</span>
+            <span id="confirm-dep-tid" class="font-display font-extrabold text-slate-900"></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 font-semibold">Sender Account</span>
+            <span id="confirm-dep-account" class="font-extrabold text-slate-900 break-all"></span>
+          </div>
+        </div>
+
+        <p class="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-4">
+          Double-check TID (5 rejections = 3-day lock).
+        </p>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeDepositConfirmModal()" class="py-3 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+            Edit Details
+          </button>
+          <button type="button" id="confirm-dep-btn" onclick="confirmDepositSubmit()" class="py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-500 text-white text-xs font-extrabold shadow-md shadow-teal-600/20 active:scale-95 transition">
+            Confirm & Submit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help & Rules Guide Modal -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs overflow-y-auto">
+      <div class="bg-white w-full max-w-md rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-6 shadow-2xl animate-view max-h-[88vh] overflow-y-auto no-scrollbar">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">OnlineCash Rules & Guide</h3>
+          </div>
+          <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-3" dir="rtl">
+          <div class="rounded-2xl p-3.5 bg-teal-50/70 border border-teal-200/80">
+            <h4 class="font-urdu text-sm font-bold text-teal-900">1. VIP پلانز کے اصول</h4>
+            <p class="font-urdu text-xs font-medium text-teal-800 mt-1">
+              VIP-01 اور VIP-02 ہر اکاؤنٹ پر صرف ایک بار (1-Time) فعال کیے جا سکتے ہیں۔ VIP-03 سے VIP-10 تک آپ جتنی بار چاہیں خرید سکتے ہیں۔ ہر پلان کی مدت 90 دن ہے۔
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-emerald-50/70 border border-emerald-200/80">
+            <h4 class="font-urdu text-sm font-bold text-emerald-900">2. روزانہ ٹاسک (Daily Tasks)</h4>
+            <p class="font-urdu text-xs font-medium text-emerald-800 mt-1">
+              ہر پلان کا منافع ہر 24 گھنٹے بعد کلیم ہوتا ہے۔ آپ ٹاسک پیج پر "Claim All" بٹن کے ذریعے ایک کلک میں تمام تیار ٹاسک کلیم کر سکتے ہیں۔
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-amber-50/70 border border-amber-200/80">
+            <h4 class="font-urdu text-sm font-bold text-amber-900">3. ڈپازٹ اور ریوارڈز</h4>
+            <p class="font-urdu text-xs font-medium text-amber-800 mt-1">
+              کم از کم ڈپازٹ Rs. 20 ہے۔ نئے ڈپازٹ Success ہونے پر "Rewards" سیکشن میں 18 بونس انعامات کھلتے ہیں جنہیں صرف ایک بار کلیم کیا جا سکتا ہے۔ Spin &amp; Win میں Earning Balance سے Rs. 30 فی اسپن کے بدلے Rs. 500 تک جیت سکتے ہیں۔ 5 ڈپازٹ Reject ہونے سے اکاؤنٹ 3 دن کے لیے لاک ہو جاتا ہے۔
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-sky-50/70 border border-sky-200/80">
+            <h4 class="font-urdu text-sm font-bold text-sky-900">4. ودڈرا (Withdraw) کے اوقات و شرائط</h4>
+            <p class="font-urdu text-xs font-medium text-sky-800 mt-1">
+              کم از کم ودڈرا Rs. 2 ہے (صرف Earning Balance سے)۔ ودڈرا روزانہ صبح 09:00 بجے سے رات 10:00 بجے تک کھلا رہتا ہے اور روزانہ صرف 2 بار ودڈرا کیا جا سکتا ہے (لمٹ رات 12:00 بجے ری سیٹ ہوتی ہے)۔
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-slate-50 border border-slate-200/80">
+            <h4 class="font-urdu text-sm font-bold text-slate-900">5. ریفرل (13%) اور ڈیوائس پالیسی</h4>
+            <p class="font-urdu text-xs font-medium text-slate-700 mt-1">
+              لیول 1 ممبرز کی ہر VIP انویسٹمنٹ پر 13% کمیشن ملتا ہے۔ ایک موبائل/ڈیوائس پر صرف ایک اکاؤنٹ بنانے کی اجازت ہے، اور اپنی ہی ڈیوائس پر ریفرل بنانے پر کمیشن نہیں ملے گا۔
+            </p>
+          </div>
+        </div>
+
+        <button onclick="closeGuideModal()" class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-500 text-white text-xs font-extrabold shadow-md shadow-teal-600/20 active:scale-[0.99] transition">
+          Got It (سمجھ گیا)
+        </button>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -795,16 +1205,38 @@
 
     // ==================== VIP PLANS ====================
     const VIP_PLANS = [
-      { id: 1,  name: 'VIP-01', investment: 20,    daily: 2,       duration: 90, referral: 13, headerBg: 'from-teal-500 to-emerald-500',  borderCol: 'border-teal-200/80',    softBg: 'bg-teal-50/60',    accentText: 'text-teal-700',    btnBg: 'bg-teal-600 hover:bg-teal-700 shadow-teal-600/20' },
-      { id: 2,  name: 'VIP-02', investment: 60,    daily: 5.45,    duration: 90, referral: 13, headerBg: 'from-sky-500 to-blue-600',      borderCol: 'border-sky-200/80',     softBg: 'bg-sky-50/60',     accentText: 'text-sky-700',     btnBg: 'bg-sky-600 hover:bg-sky-700 shadow-sky-600/20' },
-      { id: 3,  name: 'VIP-03', investment: 150,   daily: 13.64,   duration: 90, referral: 13, headerBg: 'from-indigo-500 to-blue-700',   borderCol: 'border-indigo-200/80',  softBg: 'bg-indigo-50/60',  accentText: 'text-indigo-700',  btnBg: 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20' },
-      { id: 4,  name: 'VIP-04', investment: 350,   daily: 31.82,   duration: 90, referral: 13, headerBg: 'from-purple-500 to-violet-700', borderCol: 'border-purple-200/80',  softBg: 'bg-purple-50/60',  accentText: 'text-purple-700',  btnBg: 'bg-purple-600 hover:bg-purple-700 shadow-purple-600/20' },
-      { id: 5,  name: 'VIP-05', investment: 750,   daily: 68.18,   duration: 90, referral: 13, headerBg: 'from-pink-500 to-rose-600',     borderCol: 'border-pink-200/80',    softBg: 'bg-pink-50/60',    accentText: 'text-pink-700',    btnBg: 'bg-pink-600 hover:bg-pink-700 shadow-pink-600/20' },
-      { id: 6,  name: 'VIP-06', investment: 1500,  daily: 136.36,  duration: 90, referral: 13, headerBg: 'from-orange-500 to-red-500',    borderCol: 'border-orange-200/80',  softBg: 'bg-orange-50/60',  accentText: 'text-orange-700',  btnBg: 'bg-orange-600 hover:bg-orange-700 shadow-orange-600/20' },
-      { id: 7,  name: 'VIP-07', investment: 4000,  daily: 363.64,  duration: 90, referral: 13, headerBg: 'from-cyan-500 to-teal-700',     borderCol: 'border-cyan-200/80',    softBg: 'bg-cyan-50/60',    accentText: 'text-cyan-700',    btnBg: 'bg-cyan-600 hover:bg-cyan-700 shadow-cyan-600/20' },
-      { id: 8,  name: 'VIP-08', investment: 10000, daily: 909.09,  duration: 90, referral: 13, headerBg: 'from-lime-600 to-green-700',    borderCol: 'border-lime-200/80',    softBg: 'bg-lime-50/60',    accentText: 'text-lime-700',    btnBg: 'bg-lime-700 hover:bg-lime-800 shadow-lime-700/20' },
-      { id: 9,  name: 'VIP-09', investment: 25000, daily: 2272.73, duration: 90, referral: 13, headerBg: 'from-fuchsia-600 to-rose-700',  borderCol: 'border-fuchsia-200/80', softBg: 'bg-fuchsia-50/60', accentText: 'text-fuchsia-700', btnBg: 'bg-fuchsia-700 hover:bg-fuchsia-800 shadow-fuchsia-700/20' },
-      { id: 10, name: 'VIP-10', investment: 50000, daily: 4545.45, duration: 90, referral: 13, headerBg: 'from-amber-500 to-yellow-600',  borderCol: 'border-amber-300/80',   softBg: 'bg-amber-50/70',   accentText: 'text-amber-800',   btnBg: 'bg-amber-600 hover:bg-amber-700 shadow-amber-600/20' }
+      { id: 1,  name: 'VIP-01', investment: 20,    daily: 2,       duration: 90, referral: 13, oneTime: true,  headerBg: 'from-teal-500 to-emerald-500',  borderCol: 'border-teal-200/80',    softBg: 'bg-teal-50/60',    accentText: 'text-teal-700',    btnBg: 'bg-teal-600 hover:bg-teal-700 shadow-teal-600/20' },
+      { id: 2,  name: 'VIP-02', investment: 60,    daily: 5.45,    duration: 90, referral: 13, oneTime: true,  headerBg: 'from-sky-500 to-blue-600',      borderCol: 'border-sky-200/80',     softBg: 'bg-sky-50/60',     accentText: 'text-sky-700',     btnBg: 'bg-sky-600 hover:bg-sky-700 shadow-sky-600/20' },
+      { id: 3,  name: 'VIP-03', investment: 150,   daily: 13.64,   duration: 90, referral: 13, oneTime: false, headerBg: 'from-indigo-500 to-blue-700',   borderCol: 'border-indigo-200/80',  softBg: 'bg-indigo-50/60',  accentText: 'text-indigo-700',  btnBg: 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20' },
+      { id: 4,  name: 'VIP-04', investment: 350,   daily: 31.82,   duration: 90, referral: 13, oneTime: false, headerBg: 'from-purple-500 to-violet-700', borderCol: 'border-purple-200/80',  softBg: 'bg-purple-50/60',  accentText: 'text-purple-700',  btnBg: 'bg-purple-600 hover:bg-purple-700 shadow-purple-600/20' },
+      { id: 5,  name: 'VIP-05', investment: 750,   daily: 68.18,   duration: 90, referral: 13, oneTime: false, headerBg: 'from-pink-500 to-rose-600',     borderCol: 'border-pink-200/80',    softBg: 'bg-pink-50/60',    accentText: 'text-pink-700',    btnBg: 'bg-pink-600 hover:bg-pink-700 shadow-pink-600/20' },
+      { id: 6,  name: 'VIP-06', investment: 1500,  daily: 136.36,  duration: 90, referral: 13, oneTime: false, headerBg: 'from-orange-500 to-red-500',    borderCol: 'border-orange-200/80',  softBg: 'bg-orange-50/60',  accentText: 'text-orange-700',  btnBg: 'bg-orange-600 hover:bg-orange-700 shadow-orange-600/20' },
+      { id: 7,  name: 'VIP-07', investment: 4000,  daily: 363.64,  duration: 90, referral: 13, oneTime: false, headerBg: 'from-cyan-500 to-teal-700',     borderCol: 'border-cyan-200/80',    softBg: 'bg-cyan-50/60',    accentText: 'text-cyan-700',    btnBg: 'bg-cyan-600 hover:bg-cyan-700 shadow-cyan-600/20' },
+      { id: 8,  name: 'VIP-08', investment: 10000, daily: 909.09,  duration: 90, referral: 13, oneTime: false, headerBg: 'from-lime-600 to-green-700',    borderCol: 'border-lime-200/80',    softBg: 'bg-lime-50/60',    accentText: 'text-lime-700',    btnBg: 'bg-lime-700 hover:bg-lime-800 shadow-lime-700/20' },
+      { id: 9,  name: 'VIP-09', investment: 25000, daily: 2272.73, duration: 90, referral: 13, oneTime: false, headerBg: 'from-fuchsia-600 to-rose-700',  borderCol: 'border-fuchsia-200/80', softBg: 'bg-fuchsia-50/60', accentText: 'text-fuchsia-700', btnBg: 'bg-fuchsia-700 hover:bg-fuchsia-800 shadow-fuchsia-700/20' },
+      { id: 10, name: 'VIP-10', investment: 50000, daily: 4545.45, duration: 90, referral: 13, oneTime: false, headerBg: 'from-amber-500 to-yellow-600',  borderCol: 'border-amber-300/80',   softBg: 'bg-amber-50/70',   accentText: 'text-amber-800',   btnBg: 'bg-amber-600 hover:bg-amber-700 shadow-amber-600/20' }
+    ];
+
+    // ==================== DEPOSIT REWARD TIERS (18 MILESTONES) ====================
+    const DEPOSIT_REWARDS = [
+      { id: 1,  deposit: 50,      reward: 5 },
+      { id: 2,  deposit: 150,     reward: 10 },
+      { id: 3,  deposit: 300,     reward: 15 },
+      { id: 4,  deposit: 700,     reward: 21 },
+      { id: 5,  deposit: 1000,    reward: 30 },
+      { id: 6,  deposit: 1500,    reward: 45 },
+      { id: 7,  deposit: 3000,    reward: 80 },
+      { id: 8,  deposit: 5000,    reward: 150 },
+      { id: 9,  deposit: 10000,   reward: 300 },
+      { id: 10, deposit: 20000,   reward: 600 },
+      { id: 11, deposit: 35000,   reward: 1050 },
+      { id: 12, deposit: 50000,   reward: 1500 },
+      { id: 13, deposit: 80000,   reward: 2400 },
+      { id: 14, deposit: 130000,  reward: 3900 },
+      { id: 15, deposit: 200000,  reward: 6000 },
+      { id: 16, deposit: 300000,  reward: 9000 },
+      { id: 17, deposit: 500000,  reward: 15000 },
+      { id: 18, deposit: 1000000, reward: 30000 }
     ];
 
     const WITHDRAW_METHODS = [
@@ -829,6 +1261,7 @@
     const STORAGE_OWNED_REFS        = 'oc_owned_refs_v1';
     const STORAGE_LOGIN_FAILS       = 'oc_login_fails_v1';
     const STORAGE_LOGIN_LOCK        = 'oc_login_lock_v1';
+    const STORAGE_LAST_SENDER_ACC   = 'oc_last_sender_acc_v1';
 
     const ONE_DAY_MS               = 24 * 60 * 60 * 1000;
     const PKT_OFFSET_MS            = 5 * 60 * 60 * 1000;
@@ -845,13 +1278,16 @@
     const HISTORY_TTL_MS           = 120000;  // 2 minutes
     const HISTORY_PAGE_SIZE        = 25;
     const TEAM_PAGE_SIZE           = 20;
+    const MANUAL_REFRESH_COOLDOWN_MS = 15000;
+    const REWARD_START_TS            = 1796398560000; // Dec 4, 2026 8:36 PM PKT (New Success deposits only)
+    const SPIN_COST_RS               = 30;
 
     // ==================== RUNTIME STATE ====================
     let currentTab = 'home';
     let currentHistoryTab = 'deposit';
     let selectedWithdrawMethodId = null;
     let pendingWithdrawDraft = null;
-    let vipCardsRendered = false;
+    let pendingDepositDraft = null;
 
     let serverTimeOffset = 0;
     let currentAuthUser = null;
@@ -877,8 +1313,13 @@
     let lastMainSyncAt = 0;
     let lastPendingSyncAt = 0;
     let hasSyncedPendingOnce = false;
+    let lastSyncedRefEarnedTotal = 0;
+    let hasSyncedRefBonusesOnce = false;
     let lastHistorySyncAt = 0;
     let lastTeamFetchAt = 0;
+    let lastRewardsSyncAt = 0;
+    let lastManualRefreshAt = 0;
+    let hasSyncedServerOffset = false;
 
     let isSigningUpFlow = false;
     let isAuthenticatingCheck = false;
@@ -886,6 +1327,10 @@
     let isRefreshing = false;
     let isInvesting = false;
     let isClaimingTask = false;
+    let isClaimingReward = false;
+    let isSyncingRewards = false;
+    let isSpinning = false;
+    let currentWheelRotation = 0;
     let isSubmittingDeposit = false;
     let isSubmittingWithdraw = false;
 
@@ -899,9 +1344,18 @@
 
     db.goOffline();
 
-    db.ref('.info/serverTimeOffset').on('value', (snap) => {
-      if (snap.val() !== null) serverTimeOffset = snap.val();
+    function updateOfflineBanner() {
+      const banner = document.getElementById('offline-banner');
+      if (banner) banner.classList.toggle('hidden', navigator.onLine);
+    }
+
+    window.addEventListener('online', () => {
+      updateOfflineBanner();
+      if (currentAuthUser && (Date.now() - lastMainSyncAt) > getEffectiveSyncTtl()) {
+        syncUserDashboard(false);
+      }
     });
+    window.addEventListener('offline', updateOfflineBanner);
 
     async function restGet(path, queryParams = {}, userObj = null) {
       const user = userObj || currentAuthUser || auth.currentUser;
@@ -930,6 +1384,15 @@
         res = await fetch(buildUrl(token), { cache: 'no-store' });
       }
 
+      const serverDateHdr = res.headers.get('Date');
+      if (serverDateHdr) {
+        const srvMs = Date.parse(serverDateHdr);
+        if (!Number.isNaN(srvMs)) {
+          serverTimeOffset = srvMs - Date.now();
+          hasSyncedServerOffset = true;
+        }
+      }
+
       if (!res.ok) {
         const errText = await res.text().catch(() => '');
         throw new Error(`RTDB REST ${res.status}: ${errText}`);
@@ -943,6 +1406,15 @@
       activeDbOps++;
       db.goOnline();
       try {
+        if (!hasSyncedServerOffset) {
+          try {
+            const snap = await db.ref('.info/serverTimeOffset').once('value');
+            if (snap.val() !== null) {
+              serverTimeOffset = snap.val();
+              hasSyncedServerOffset = true;
+            }
+          } catch (_) { /* ignore */ }
+        }
         return await fn();
       } finally {
         activeDbOps = Math.max(0, activeDbOps - 1);
@@ -1194,14 +1666,41 @@
       return `oc_cache_v4_${uid}`;
     }
 
+    function getProfileCacheKey(uid) {
+      return `oc_profile_v1_${uid}`;
+    }
+
+    function loadPermanentProfileCache(uid) {
+      try {
+        const raw = localStorage.getItem(getProfileCacheKey(uid));
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function savePermanentProfileCache(uid, profile) {
+      if (!uid || !profile) return;
+      try {
+        localStorage.setItem(getProfileCacheKey(uid), JSON.stringify(profile));
+      } catch { /* ignore */ }
+    }
+
     function loadFromLocalCache(uid) {
       try {
+        const permProfile = loadPermanentProfileCache(uid);
         const raw = localStorage.getItem(getCacheKey(uid));
-        if (!raw) return false;
+        if (!raw) {
+          if (permProfile) userProfile = permProfile;
+          return false;
+        }
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.userData) return false;
+        if (!parsed || !parsed.userData) {
+          if (permProfile) userProfile = permProfile;
+          return false;
+        }
         userData = parsed.userData;
-        userProfile = parsed.userProfile || null;
+        userProfile = permProfile || parsed.userProfile || null;
         userPending = parsed.userPending || { deposit: null, withdraw: null };
         historyState = parsed.historyState || {
           initialized: false, deposits: [], withdrawals: [],
@@ -1214,8 +1713,11 @@
         lastMainSyncAt = parsed.lastMainSyncAt || 0;
         lastPendingSyncAt = parsed.lastPendingSyncAt || 0;
         hasSyncedPendingOnce = Boolean(parsed.hasSyncedPendingOnce);
+        lastSyncedRefEarnedTotal = Number(parsed.lastSyncedRefEarnedTotal || 0);
+        hasSyncedRefBonusesOnce = Boolean(parsed.hasSyncedRefBonusesOnce);
         lastHistorySyncAt = parsed.lastHistorySyncAt || 0;
         lastTeamFetchAt = parsed.lastTeamFetchAt || 0;
+        lastRewardsSyncAt = parsed.lastRewardsSyncAt || 0;
         return true;
       } catch {
         return false;
@@ -1225,19 +1727,33 @@
     function saveToLocalCache(uid) {
       if (!uid || !userData) return;
       try {
+        if (userProfile) savePermanentProfileCache(uid, userProfile);
+        const cappedDeps = (historyState.deposits || []).slice(0, 40);
+        const cappedWds = (historyState.withdrawals || []).slice(0, 40);
+        const cappedHistory = {
+          ...historyState,
+          deposits: cappedDeps,
+          withdrawals: cappedWds,
+          oldestDepTs: cappedDeps.length ? Number(cappedDeps[cappedDeps.length - 1].createdAt || 0) : 0,
+          oldestWdTs: cappedWds.length ? Number(cappedWds[cappedWds.length - 1].createdAt || 0) : 0,
+          hasMoreDeposits: historyState.hasMoreDeposits || (historyState.deposits || []).length > 40,
+          hasMoreWithdrawals: historyState.hasMoreWithdrawals || (historyState.withdrawals || []).length > 40
+        };
         localStorage.setItem(getCacheKey(uid), JSON.stringify({
           userData,
-          userProfile,
           userPending,
-          historyState,
-          cachedTeamMembers,
-          teamHasMore,
+          historyState: cappedHistory,
+          cachedTeamMembers: (cachedTeamMembers || []).slice(0, 40),
+          teamHasMore: teamHasMore || (cachedTeamMembers || []).length > 40,
           teamOldestTs,
           lastMainSyncAt,
           lastPendingSyncAt,
           hasSyncedPendingOnce,
+          lastSyncedRefEarnedTotal,
+          hasSyncedRefBonusesOnce,
           lastHistorySyncAt,
-          lastTeamFetchAt
+          lastTeamFetchAt,
+          lastRewardsSyncAt
         }));
       } catch { /* ignore quota errors */ }
     }
@@ -1396,7 +1912,10 @@
         teamHasMore = false;
         teamOldestTs = 0;
         hasSyncedPendingOnce = false;
+        lastSyncedRefEarnedTotal = 0;
+        hasSyncedRefBonusesOnce = false;
         lastPendingSyncAt = 0;
+        lastRewardsSyncAt = 0;
         isAuthenticatingCheck = false;
 
         document.getElementById('main-view').classList.add('hidden');
@@ -1442,8 +1961,20 @@
       btn.querySelector('.eye-closed').classList.toggle('hidden', !show);
     }
 
+    function isLimitedVipActivated(vipId) {
+      if (!userData) return false;
+      if (vipId === 1 && userData.usedVip1 === true) return true;
+      if (vipId === 2 && userData.usedVip2 === true) return true;
+      if (vipId === 1 || vipId === 2) {
+        const active = Object.values(userData.activeVips || {});
+        if (active.some(v => Number(v.vipId) === vipId)) return true;
+      }
+      return false;
+    }
+
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', async () => {
+      updateOfflineBanner();
       await syncPersistentDeviceId();
       await updateSignupDeviceNotice();
       const params = new URLSearchParams(window.location.search);
@@ -1476,7 +2007,10 @@
         teamHasMore = false;
         teamOldestTs = 0;
         hasSyncedPendingOnce = false;
+        lastSyncedRefEarnedTotal = 0;
+        hasSyncedRefBonusesOnce = false;
         lastPendingSyncAt = 0;
+        lastRewardsSyncAt = 0;
         document.getElementById('auth-view').classList.remove('hidden');
         document.getElementById('main-view').classList.add('hidden');
         updateSignupDeviceNotice();
@@ -1528,6 +2062,32 @@
 
       try {
         const now = Date.now();
+        let checkedPendingLight = false;
+
+        const canQuickPendingCheck =
+          !force &&
+          hasSyncedPendingOnce &&
+          (hadPendingDep || hadPendingWd) &&
+          Boolean(userData) &&
+          (now - lastMainSyncAt) < NORMAL_CACHE_TTL_MS;
+
+        if (canQuickPendingCheck) {
+          const pendVal = (await restGet(`userPending/${uid}`)) || {};
+          const nextDep = pendVal.deposit || null;
+          const nextWd = pendVal.withdraw || null;
+          const depUnchanged = Boolean(nextDep) === hadPendingDep && (!nextDep || nextDep.id === (userPending.deposit && userPending.deposit.id));
+          const wdUnchanged = Boolean(nextWd) === hadPendingWd && (!nextWd || nextWd.id === (userPending.withdraw && userPending.withdraw.id));
+
+          userPending = { deposit: nextDep, withdraw: nextWd };
+          lastPendingSyncAt = now;
+          checkedPendingLight = true;
+
+          if (depUnchanged && wdUnchanged) {
+            lastMainSyncAt = now;
+            saveToLocalCache(uid);
+            return;
+          }
+        }
 
         if (!skipUserFetch || !userData) {
           const freshUser = await restGet(`users/${uid}`);
@@ -1537,13 +2097,18 @@
           }
         }
 
+        const currentTeamRefTotal = Number(userData.teamReferralEarnedTotal || 0);
         const needProfile = !userProfile;
         const needPending =
-          !hasSyncedPendingOnce ||
-          hadPendingDep ||
-          hadPendingWd ||
-          (now - lastPendingSyncAt) > PENDING_SAFETY_TTL_MS;
-        const needBonuses = Number(userData.teamAllCount || 0) > 0;
+          !checkedPendingLight && (
+            !hasSyncedPendingOnce ||
+            hadPendingDep ||
+            hadPendingWd ||
+            (now - lastPendingSyncAt) > PENDING_SAFETY_TTL_MS
+          );
+        const needBonuses =
+          Number(userData.teamAllCount || 0) > 0 &&
+          (!hasSyncedRefBonusesOnce || currentTeamRefTotal > lastSyncedRefEarnedTotal);
 
         const parallelReads = [];
         const keys = [];
@@ -1603,6 +2168,9 @@
         if (pendingDepJustResolved || pendingWdJustResolved) {
           lastHistorySyncAt = 0;
         }
+        if (pendingDepJustResolved) {
+          lastRewardsSyncAt = 0;
+        }
 
         if (!skipBanCheck) {
           const hasBan = Number(userData.depositBanAt || 0) > 0;
@@ -1618,14 +2186,23 @@
           }
         }
 
-        if (bonusesObj && typeof bonusesObj === 'object') {
-          const bonuses = Object.entries(bonusesObj).map(([id, val]) => ({ id, ...val }));
-          if (bonuses.length > 0) {
-            await claimReferralBonuses(bonuses);
+        if (needBonuses) {
+          if (bonusesObj && typeof bonusesObj === 'object') {
+            const bonuses = Object.entries(bonusesObj).map(([id, val]) => ({ id, ...val }));
+            if (bonuses.length > 0) {
+              await claimReferralBonuses(bonuses);
+            }
           }
+          hasSyncedRefBonusesOnce = true;
+          lastSyncedRefEarnedTotal = currentTeamRefTotal;
         }
 
         await archiveCompletedVipsIfNeeded();
+        await recoverPendingSpinIfNeeded();
+
+        if (pendingDepJustResolved) {
+          await syncApprovedDepositsForRewards(true);
+        }
 
         lastMainSyncAt = Date.now();
         saveToLocalCache(uid);
@@ -1638,6 +2215,34 @@
         console.error('Sync error:', err);
       } finally {
         isRefreshing = false;
+      }
+    }
+
+    async function manualRefreshDashboard() {
+      if (!currentAuthUser || isRefreshing) return;
+      if (!navigator.onLine) {
+        showToast('No internet connection', 'error');
+        return;
+      }
+      const now = Date.now();
+      const rem = MANUAL_REFRESH_COOLDOWN_MS - (now - lastManualRefreshAt);
+      if (rem > 0) {
+        showToast(`Please wait ${Math.ceil(rem / 1000)}s before syncing again`, 'warning');
+        return;
+      }
+
+      lastManualRefreshAt = now;
+      const btn = document.getElementById('home-refresh-btn');
+      const icon = document.getElementById('home-refresh-icon');
+      if (btn) btn.disabled = true;
+      if (icon) icon.classList.add('animate-spin');
+
+      try {
+        await syncUserDashboard(true);
+        showToast('Balance & status synced!');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (icon) icon.classList.remove('animate-spin');
       }
     }
 
@@ -1697,6 +2302,340 @@
         console.error('Referral claim error:', err);
       } finally {
         isSyncingCredits = false;
+      }
+    }
+
+    // ==================== DEPOSIT REWARDS SYNC & CLAIM ====================
+    async function syncApprovedDepositsForRewards(force = false) {
+      if (!currentAuthUser || !userData || isSyncingRewards) return;
+      const now = Date.now();
+      if (!force && lastRewardsSyncAt > 0 && (now - lastRewardsSyncAt) < NORMAL_CACHE_TTL_MS) {
+        return;
+      }
+
+      isSyncingRewards = true;
+      const badge = document.getElementById('rewards-sync-badge');
+      if (badge) badge.classList.remove('hidden');
+
+      try {
+        const uid = currentAuthUser.uid;
+        const successObj = await restGet(`deposits/${uid}`, { orderBy: 'status', equalTo: 'Success' });
+        const successEntries = Object.entries(successObj || {});
+
+        if (successEntries.length > 0) {
+          const countedObj = await restGet(`countedRewardDeposits/${uid}`);
+          const countedMap = countedObj || {};
+          const uncounted = [];
+
+          successEntries.forEach(([depId, depVal]) => {
+            if (
+              !countedMap[depId] &&
+              depVal &&
+              Number(depVal.amount || 0) > 0 &&
+              Number(depVal.createdAt || 0) >= REWARD_START_TS
+            ) {
+              uncounted.push({ id: depId, amount: Number(depVal.amount || 0) });
+            }
+          });
+
+          if (uncounted.length > 0) {
+            let currentVerified = Number(userData.verifiedDepositTotal || 0);
+            await runDbTask(async () => {
+              for (const dep of uncounted) {
+                const nextTotal = Number((currentVerified + dep.amount).toFixed(2));
+                const updates = {};
+                updates[`users/${uid}/verifiedDepositTotal`] = nextTotal;
+                updates[`users/${uid}/lastAction`] = 'sync_deposit_reward';
+                updates[`users/${uid}/lastSyncedDepId`] = dep.id;
+                updates[`countedRewardDeposits/${uid}/${dep.id}`] = true;
+                await db.ref().update(updates);
+                currentVerified = nextTotal;
+                userData.verifiedDepositTotal = nextTotal;
+              }
+            });
+          }
+        }
+
+        lastRewardsSyncAt = Date.now();
+        saveToLocalCache(uid);
+        renderActiveViewOnly();
+      } catch (err) {
+        console.error('Rewards sync error:', err);
+      } finally {
+        isSyncingRewards = false;
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    async function claimDepositReward(tierId) {
+      if (!currentAuthUser || !userData || isClaimingReward) return;
+      const tier = DEPOSIT_REWARDS.find(r => r.id === tierId);
+      if (!tier) return;
+
+      const verifiedTotal = Number(userData.verifiedDepositTotal || 0);
+      const claimedMap = userData.claimedDepositRewards || {};
+      const tierKey = String(tier.id);
+
+      if (claimedMap[tierKey] === true) {
+        showToast('Reward already claimed!', 'error');
+        return;
+      }
+      if (verifiedTotal < tier.deposit) {
+        showToast(`Requires ${formatAmountCompact(tier.deposit)} in Success deposits`, 'error');
+        return;
+      }
+
+      isClaimingReward = true;
+      const btn = document.querySelector(`[data-reward-btn="${tier.id}"]`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Claiming...';
+      }
+
+      try {
+        const uid = currentAuthUser.uid;
+        const newEarningBal = Number((Number(userData.earningBalance || 0) + tier.reward).toFixed(2));
+        const updates = {};
+        updates[`users/${uid}/earningBalance`] = newEarningBal;
+        updates[`users/${uid}/lastAction`] = 'reward_claim';
+        updates[`users/${uid}/lastRewardId`] = tierKey;
+        updates[`users/${uid}/claimedDepositRewards/${tierKey}`] = true;
+
+        await runDbTask(() => db.ref().update(updates));
+
+        userData.earningBalance = newEarningBal;
+        if (!userData.claimedDepositRewards) userData.claimedDepositRewards = {};
+        userData.claimedDepositRewards[tierKey] = true;
+        saveToLocalCache(uid);
+
+        renderActiveViewOnly();
+        showToast(`Reward claimed! +${formatCurrency(tier.reward)} added to Earning Balance`);
+      } catch (err) {
+        console.error('Claim reward error:', err);
+        showToast('Failed to claim reward. Please refresh and try again.', 'error');
+      } finally {
+        isClaimingReward = false;
+        if (!document.getElementById('page-rewards').classList.contains('hidden')) {
+          renderRewardsPage();
+        }
+      }
+    }
+
+    async function claimAllRewards() {
+      if (!currentAuthUser || !userData || isClaimingReward) return;
+      const verifiedTotal = Number(userData.verifiedDepositTotal || 0);
+      const claimedMap = userData.claimedDepositRewards || {};
+
+      const readyTiers = DEPOSIT_REWARDS.filter(r =>
+        verifiedTotal >= r.deposit && claimedMap[String(r.id)] !== true
+      );
+
+      if (readyTiers.length === 0) {
+        showToast('No rewards ready to claim right now', 'error');
+        return;
+      }
+
+      isClaimingReward = true;
+      const btn = document.getElementById('rewards-claim-all-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Claiming...';
+      }
+
+      const uid = currentAuthUser.uid;
+      let claimedCount = 0;
+      let totalRewardRs = 0;
+
+      try {
+        await runDbTask(async () => {
+          for (const tier of readyTiers) {
+            const tierKey = String(tier.id);
+            const newEarningBal = Number((Number(userData.earningBalance || 0) + tier.reward).toFixed(2));
+            const updates = {};
+            updates[`users/${uid}/earningBalance`] = newEarningBal;
+            updates[`users/${uid}/lastAction`] = 'reward_claim';
+            updates[`users/${uid}/lastRewardId`] = tierKey;
+            updates[`users/${uid}/claimedDepositRewards/${tierKey}`] = true;
+
+            try {
+              await db.ref().update(updates);
+              userData.earningBalance = newEarningBal;
+              if (!userData.claimedDepositRewards) userData.claimedDepositRewards = {};
+              userData.claimedDepositRewards[tierKey] = true;
+              claimedCount++;
+              totalRewardRs = Number((totalRewardRs + tier.reward).toFixed(2));
+            } catch (singleErr) {
+              console.warn('Skipped reward during Claim All:', tierKey, singleErr);
+            }
+          }
+        });
+
+        if (claimedCount > 0) {
+          saveToLocalCache(uid);
+          renderActiveViewOnly();
+          showToast(`Claimed ${claimedCount} reward${claimedCount > 1 ? 's' : ''}! +${formatCurrency(totalRewardRs)}`);
+        } else {
+          showToast('Failed to claim rewards', 'error');
+        }
+      } catch (err) {
+        console.error('Claim all rewards error:', err);
+        showToast('Failed to claim rewards', 'error');
+      } finally {
+        isClaimingReward = false;
+        if (!document.getElementById('page-rewards').classList.contains('hidden')) {
+          renderRewardsPage();
+        }
+      }
+    }
+
+    // ==================== PAID SPIN & WIN (2-STEP SERVER SEED) ====================
+    function getSpinOutcomeFromSeed(seedAt) {
+      const slot = Math.abs(Number(seedAt || 0)) % 1000;
+      if (slot < 220) return { prize: 0,   sliceIndex: 0 };
+      if (slot < 450) return { prize: 0,   sliceIndex: 5 };
+      if (slot < 700) return { prize: 10,  sliceIndex: 1 };
+      if (slot < 850) return { prize: 15,  sliceIndex: 3 };
+      if (slot < 930) return { prize: 20,  sliceIndex: 6 };
+      if (slot < 970) return { prize: 25,  sliceIndex: 8 };
+      if (slot < 990) return { prize: 50,  sliceIndex: 2 };
+      if (slot < 997) return { prize: 100, sliceIndex: 7 };
+      if (slot < 999) return { prize: 200, sliceIndex: 4 };
+      return { prize: 500, sliceIndex: 9 };
+    }
+
+    function getLocalSpinHistory(uid) {
+      try { return JSON.parse(localStorage.getItem(`oc_spin_hist_v1_${uid}`) || '[]'); }
+      catch { return []; }
+    }
+
+    function addLocalSpinHistory(uid, prize) {
+      try {
+        const list = getLocalSpinHistory(uid);
+        list.unshift({ prize, at: Date.now() });
+        localStorage.setItem(`oc_spin_hist_v1_${uid}`, JSON.stringify(list.slice(0, 10)));
+      } catch { /* ignore */ }
+    }
+
+    async function recoverPendingSpinIfNeeded() {
+      if (!currentAuthUser || !userData || !userData.pendingSpin) return;
+      const uid = currentAuthUser.uid;
+      const ps = userData.pendingSpin;
+      if (!ps.id || !ps.seedAt) return;
+
+      try {
+        const { prize } = getSpinOutcomeFromSeed(ps.seedAt);
+        const newEarnBal = Number((Number(userData.earningBalance || 0) + prize).toFixed(2));
+        const updates = {};
+        updates[`users/${uid}/earningBalance`] = newEarnBal;
+        updates[`users/${uid}/lastAction`] = 'spin_claim';
+        updates[`users/${uid}/lastSpinId`] = ps.id;
+        updates[`users/${uid}/lastSpinSeedAt`] = Number(ps.seedAt);
+        updates[`users/${uid}/pendingSpin`] = null;
+
+        await runDbTask(() => db.ref().update(updates));
+        userData.earningBalance = newEarnBal;
+        delete userData.pendingSpin;
+        addLocalSpinHistory(uid, prize);
+      } catch (err) {
+        console.error('Spin recovery error:', err);
+      }
+    }
+
+    async function startPaidSpin() {
+      if (!currentAuthUser || !userData || isSpinning) return;
+
+      if (userData.pendingSpin) {
+        await recoverPendingSpinIfNeeded();
+        renderSpinPage();
+      }
+
+      const earnBal = Number(userData.earningBalance || 0);
+      if (earnBal < SPIN_COST_RS) {
+        showToast(`Need Rs. ${SPIN_COST_RS} in Earning Balance to Spin!`, 'warning');
+        return;
+      }
+
+      isSpinning = true;
+      const btn = document.getElementById('spin-start-btn');
+      const resultBox = document.getElementById('spin-result-box');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Spinning...';
+      }
+      if (resultBox) resultBox.classList.add('hidden');
+
+      const uid = currentAuthUser.uid;
+      const spinId = 'sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const earnAfterFee = Number((earnBal - SPIN_COST_RS).toFixed(2));
+
+      try {
+        let prize = 0;
+        let sliceIndex = 0;
+        let newEarnBal = earnAfterFee;
+
+        await runDbTask(async () => {
+          // Step 1: Deduct Rs. 30 from Earning Balance & lock Server Timestamp seed
+          const startUpdates = {};
+          startUpdates[`users/${uid}/earningBalance`] = earnAfterFee;
+          startUpdates[`users/${uid}/lastAction`] = 'spin_start';
+          startUpdates[`users/${uid}/pendingSpin`] = {
+            id: spinId,
+            cost: SPIN_COST_RS,
+            seedAt: firebase.database.ServerValue.TIMESTAMP
+          };
+          await db.ref().update(startUpdates);
+          userData.earningBalance = earnAfterFee;
+
+          const seedSnap = await db.ref(`users/${uid}/pendingSpin/seedAt`).once('value');
+          const seedAt = Number(seedSnap.val());
+          const outcome = getSpinOutcomeFromSeed(seedAt);
+          prize = outcome.prize;
+          sliceIndex = outcome.sliceIndex;
+
+          // Step 2: Claim deterministic reward verified by server seedAt
+          newEarnBal = Number((earnAfterFee + prize).toFixed(2));
+          const claimUpdates = {};
+          claimUpdates[`users/${uid}/earningBalance`] = newEarnBal;
+          claimUpdates[`users/${uid}/lastAction`] = 'spin_claim';
+          claimUpdates[`users/${uid}/lastSpinId`] = spinId;
+          claimUpdates[`users/${uid}/lastSpinSeedAt`] = seedAt;
+          claimUpdates[`users/${uid}/pendingSpin`] = null;
+          await db.ref().update(claimUpdates);
+        });
+
+        userData.earningBalance = newEarnBal;
+        delete userData.pendingSpin;
+        addLocalSpinHistory(uid, prize);
+        saveToLocalCache(uid);
+
+        // Animate 10-Slice Wheel to exact winning slice (36deg per slice)
+        const wheel = document.getElementById('spin-wheel');
+        const baseTarget = (360 - (sliceIndex * 36 + 18)) % 360;
+        const currentMod = currentWheelRotation % 360;
+        const delta = (baseTarget - currentMod + 360) % 360;
+        currentWheelRotation += 1800 + delta;
+        if (wheel) wheel.style.transform = `rotate(${currentWheelRotation}deg)`;
+
+        setTimeout(() => {
+          isSpinning = false;
+          renderSpinPage();
+          if (resultBox) {
+            if (prize > 0) {
+              resultBox.className = 'w-full mb-4 px-4 py-3 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-800 text-center text-xs font-extrabold';
+              resultBox.textContent = `Congratulations! You won ${formatCurrency(prize)}!`;
+              showToast(`You won ${formatCurrency(prize)}!`);
+            } else {
+              resultBox.className = 'w-full mb-4 px-4 py-3 rounded-2xl border bg-slate-50 border-slate-200 text-slate-600 text-center text-xs font-bold';
+              resultBox.textContent = 'Better luck next spin! Try again.';
+            }
+            resultBox.classList.remove('hidden');
+          }
+        }, 3900);
+      } catch (err) {
+        console.error('Spin error:', err);
+        isSpinning = false;
+        showToast('Spin failed. Please try again.', 'error');
+        renderSpinPage();
       }
     }
 
@@ -1771,11 +2710,18 @@
           const newDepsObj = res[0] || {};
           const newWdsObj = res[1] || {};
 
+          let statusChangedFromPending = false;
+          let depBecameSuccess = false;
           let idx = 2;
           for (const pDep of pendingDeps) {
             const updatedVal = res[idx++];
             if (updatedVal) {
               const updated = { id: pDep.id, ...updatedVal };
+              const newSt = normalizeStatus(updated.status);
+              if (newSt !== 'Pending') {
+                statusChangedFromPending = true;
+                if (newSt === 'Success') depBecameSuccess = true;
+              }
               const pos = historyState.deposits.findIndex(x => x.id === updated.id);
               if (pos !== -1) historyState.deposits[pos] = updated;
             }
@@ -1784,9 +2730,17 @@
             const updatedVal = res[idx++];
             if (updatedVal) {
               const updated = { id: pWd.id, ...updatedVal };
+              if (normalizeStatus(updated.status) !== 'Pending') {
+                statusChangedFromPending = true;
+              }
               const pos = historyState.withdrawals.findIndex(x => x.id === updated.id);
               if (pos !== -1) historyState.withdrawals[pos] = updated;
             }
+          }
+
+          if (statusChangedFromPending) {
+            if (depBecameSuccess) lastRewardsSyncAt = 0;
+            syncUserDashboard(true);
           }
 
           const depMap = new Map(historyState.deposits.map(d => [d.id, d]));
@@ -2382,9 +3336,12 @@
       currentTab = 'home';
       selectedWithdrawMethodId = null;
       pendingWithdrawDraft = null;
-      vipCardsRendered = false;
       hasSyncedPendingOnce = false;
+      lastSyncedRefEarnedTotal = 0;
+      hasSyncedRefBonusesOnce = false;
       lastPendingSyncAt = 0;
+      lastRewardsSyncAt = 0;
+      lastManualRefreshAt = 0;
       showToast('Logged out');
     }
 
@@ -2393,6 +3350,8 @@
       currentTab = tab;
       document.getElementById('page-withdraw-form').classList.add('hidden');
       document.getElementById('page-history').classList.add('hidden');
+      document.getElementById('page-rewards').classList.add('hidden');
+      document.getElementById('page-spin').classList.add('hidden');
 
       ['home', 'task', 'vip', 'withdraw', 'invite', 'profile'].forEach(t => {
         document.getElementById(`page-${t}`).classList.toggle('hidden', t !== tab);
@@ -2414,6 +3373,45 @@
         syncUserDashboard(true);
       }
       renderActiveViewOnly();
+    }
+
+    function openRewardsPage() {
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-rewards').classList.remove('hidden');
+      renderRewardsPage();
+      syncApprovedDepositsForRewards(false);
+    }
+
+    function backFromRewards() {
+      document.getElementById('page-rewards').classList.add('hidden');
+      document.getElementById('page-home').classList.remove('hidden');
+      renderHomeTab();
+    }
+
+    function openSpinPage() {
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-spin').classList.remove('hidden');
+      document.getElementById('spin-result-box').classList.add('hidden');
+      renderSpinPage();
+    }
+
+    function backFromSpin() {
+      if (isSpinning) return;
+      document.getElementById('page-spin').classList.add('hidden');
+      document.getElementById('page-home').classList.remove('hidden');
+      renderHomeTab();
+    }
+
+    function openGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function openProfileHistory() {
@@ -2451,8 +3449,28 @@
     }
 
     // ==================== DEPOSIT MODAL ====================
-    function openDepositModal() {
+    function openDepositModal(options = {}) {
       updateDepositModalLockState();
+
+      const hintEl = document.getElementById('deposit-vip-hint');
+      const amtEl = document.getElementById('deposit-amount');
+      const accEl = document.getElementById('deposit-sender-account');
+
+      if (options.prefillAmount && options.vipName && !hasPendingDeposit()) {
+        amtEl.value = options.prefillAmount;
+        hintEl.textContent = options.exactNeeded < MIN_DEPOSIT_RS
+          ? `Need ${formatAmountCompact(options.exactNeeded)} more for ${options.vipName} (Min Deposit: Rs. ${MIN_DEPOSIT_RS})`
+          : `Deposit ${formatAmountCompact(options.prefillAmount)} to activate ${options.vipName}`;
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+
+      if (!accEl.value.trim() && !hasPendingDeposit()) {
+        const savedAcc = localStorage.getItem(STORAGE_LAST_SENDER_ACC);
+        if (savedAcc) accEl.value = savedAcc;
+      }
+
       document.getElementById('deposit-modal').classList.remove('hidden');
       document.getElementById('deposit-modal').classList.add('flex');
 
@@ -2496,7 +3514,7 @@
       document.getElementById('deposit-amount').value = amt;
     }
 
-    async function handleDeposit(e) {
+    function handleDeposit(e) {
       e.preventDefault();
       if (!currentAuthUser || !userData || isSubmittingDeposit) return;
 
@@ -2507,7 +3525,8 @@
 
       const amount = parseFloat(document.getElementById('deposit-amount').value);
       const tid = document.getElementById('deposit-tid').value.trim();
-      const senderAccount = document.getElementById('deposit-sender-account').value.trim();
+      const rawSenderAcc = document.getElementById('deposit-sender-account').value.trim();
+      const senderAccount = rawSenderAcc.toUpperCase().startsWith('PK') ? rawSenderAcc.toUpperCase() : rawSenderAcc;
 
       if (isNaN(amount) || amount < MIN_DEPOSIT_RS) {
         showToast(`Minimum deposit amount is Rs. ${MIN_DEPOSIT_RS}`, 'error');
@@ -2522,17 +3541,47 @@
         return;
       }
 
+      const cleanAmount = Number(amount.toFixed(2));
+      pendingDepositDraft = { cleanAmount, tid, senderAccount };
+
+      document.getElementById('confirm-dep-amount').textContent = formatCurrency(cleanAmount);
+      document.getElementById('confirm-dep-tid').textContent = tid;
+      document.getElementById('confirm-dep-account').textContent = senderAccount;
+
+      const modal = document.getElementById('deposit-confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDepositConfirmModal() {
+      const modal = document.getElementById('deposit-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function confirmDepositSubmit() {
+      if (!currentAuthUser || !userData || !pendingDepositDraft || isSubmittingDeposit) return;
+
+      if (hasPendingDeposit()) {
+        closeDepositConfirmModal();
+        showToast('You already have a Pending deposit request.', 'error');
+        updateDepositModalLockState();
+        return;
+      }
+
+      const { cleanAmount, tid, senderAccount } = pendingDepositDraft;
       isSubmittingDeposit = true;
-      const btn = document.getElementById('deposit-submit-btn');
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
+      const confirmBtn = document.getElementById('confirm-dep-btn');
+      const formBtn = document.getElementById('deposit-submit-btn');
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Submitting...';
+      formBtn.disabled = true;
 
       try {
         const uid = currentAuthUser.uid;
         const uname = getProfileField('username', 'User');
         const depRef = db.ref(`deposits/${uid}`).push();
         const nowTs = Date.now();
-        const cleanAmount = Number(amount.toFixed(2));
 
         const depRecord = {
           id: depRef.key,
@@ -2580,13 +3629,16 @@
         }
         saveToLocalCache(uid);
 
+        localStorage.setItem(STORAGE_LAST_SENDER_ACC, senderAccount);
+        pendingDepositDraft = null;
         document.getElementById('deposit-amount').value = '';
         document.getElementById('deposit-tid').value = '';
-        document.getElementById('deposit-sender-account').value = '';
+        closeDepositConfirmModal();
         closeDepositModal();
         showToast('Deposit request submitted (Pending)');
       } catch (err) {
         console.error(err);
+        closeDepositConfirmModal();
         if (err && String(err.message || '').toLowerCase().includes('permission')) {
           showToast('This Transaction ID (TID) has already been used or deposit is locked!', 'error');
         } else {
@@ -2594,8 +3646,9 @@
         }
       } finally {
         isSubmittingDeposit = false;
-        btn.disabled = false;
-        btn.textContent = 'Submit Deposit Request';
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Confirm & Submit';
+        formBtn.disabled = false;
         updateDepositModalLockState();
       }
     }
@@ -2606,37 +3659,45 @@
       const plan = VIP_PLANS.find(p => p.id === vipId);
       if (!plan) return;
 
+      if (plan.oneTime && isLimitedVipActivated(plan.id)) {
+        showToast(`${plan.name} can only be activated once per account!`, 'error');
+        return;
+      }
+
       const currentDepositBal = Number(userData.depositBalance || 0);
       if (currentDepositBal < plan.investment) {
-        showToast('Insufficient Deposit Balance', 'error');
-        openDepositModal();
+        const exactNeeded = Number((plan.investment - currentDepositBal).toFixed(2));
+        const prefillAmount = Math.max(MIN_DEPOSIT_RS, Math.ceil(exactNeeded));
+        showToast(`Need ${formatAmountCompact(exactNeeded)} more for ${plan.name}`, 'warning');
+        openDepositModal({ prefillAmount, vipName: plan.name, exactNeeded });
         return;
       }
 
       isInvesting = true;
+      const vipBtn = document.querySelector(`[data-vip-btn="${vipId}"]`);
+      if (vipBtn) {
+        vipBtn.disabled = true;
+        vipBtn.textContent = 'Activating...';
+      }
       const uid = currentAuthUser.uid;
       const instanceId = 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       const newDepositBal = Number((currentDepositBal - plan.investment).toFixed(2));
 
       try {
+        let selfRefWarn = false;
         await runDbTask(async () => {
           const updates = {};
           updates[`users/${uid}/depositBalance`] = newDepositBal;
           updates[`users/${uid}/lastAction`] = 'vip_buy';
           updates[`users/${uid}/lastBuyVipId`] = instanceId;
+          if (plan.id === 1) updates[`users/${uid}/usedVip1`] = true;
+          if (plan.id === 2) updates[`users/${uid}/usedVip2`] = true;
           updates[`users/${uid}/activeVips/${instanceId}`] = {
             instanceId,
             vipId: plan.id,
             purchasedAt: firebase.database.ServerValue.TIMESTAMP,
             lastClaimTime: 0,
             daysClaimed: 0
-          };
-          await db.ref().update(updates);
-
-          userData.depositBalance = newDepositBal;
-          if (!userData.activeVips) userData.activeVips = {};
-          userData.activeVips[instanceId] = {
-            instanceId, vipId: plan.id, purchasedAt: getServerNow(), lastClaimTime: 0, daysClaimed: 0
           };
 
           const referredByUid = getProfileField('referredByUid', null);
@@ -2649,11 +3710,10 @@
               (getProfileField('referrerDeviceHash', null) === myDevHash);
 
             if (isSelfRef) {
-              showToast('Warning: Same-device referral detected. Commission not credited.', 'warning');
+              selfRefWarn = true;
             } else {
               const commission = Number((plan.investment * 0.13).toFixed(2));
-              const refUpdates = {};
-              refUpdates[`referralBonuses/${referredByUid}/${instanceId}`] = {
+              updates[`referralBonuses/${referredByUid}/${instanceId}`] = {
                 id: instanceId,
                 fromUid: uid,
                 vipId: plan.id,
@@ -2662,19 +3722,32 @@
                 claimed: false,
                 createdAt: firebase.database.ServerValue.TIMESTAMP
               };
-              refUpdates[`users/${referredByUid}/lastTeamBonusId`] = instanceId;
-              refUpdates[`users/${referredByUid}/teamInvestmentTotal`] =
+              updates[`users/${referredByUid}/lastTeamBonusId`] = instanceId;
+              updates[`users/${referredByUid}/teamInvestmentTotal`] =
                 firebase.database.ServerValue.increment(plan.investment);
-              refUpdates[`users/${referredByUid}/teamReferralEarnedTotal`] =
+              updates[`users/${referredByUid}/teamReferralEarnedTotal`] =
                 firebase.database.ServerValue.increment(commission);
-              refUpdates[`teamMembers/${referredByUid}/${uid}/investment`] =
+              updates[`teamMembers/${referredByUid}/${uid}/investment`] =
                 firebase.database.ServerValue.increment(plan.investment);
-              refUpdates[`teamMembers/${referredByUid}/${uid}/referralEarned`] =
+              updates[`teamMembers/${referredByUid}/${uid}/referralEarned`] =
                 firebase.database.ServerValue.increment(commission);
-              await db.ref().update(refUpdates);
             }
           }
+
+          await db.ref().update(updates);
+
+          userData.depositBalance = newDepositBal;
+          if (plan.id === 1) userData.usedVip1 = true;
+          if (plan.id === 2) userData.usedVip2 = true;
+          if (!userData.activeVips) userData.activeVips = {};
+          userData.activeVips[instanceId] = {
+            instanceId, vipId: plan.id, purchasedAt: getServerNow(), lastClaimTime: 0, daysClaimed: 0
+          };
         });
+
+        if (selfRefWarn) {
+          showToast('Warning: Same-device referral detected. Commission not credited.', 'warning');
+        }
 
         saveToLocalCache(uid);
         renderActiveViewOnly();
@@ -2684,6 +3757,7 @@
         showToast('Failed to activate VIP plan', 'error');
       } finally {
         isInvesting = false;
+        if (currentTab === 'vip') renderVipTab();
       }
     }
 
@@ -2710,6 +3784,11 @@
       }
 
       isClaimingTask = true;
+      const taskBtn = document.querySelector(`[data-claim-btn="${instanceId}"]`);
+      if (taskBtn) {
+        taskBtn.disabled = true;
+        taskBtn.textContent = 'Claiming...';
+      }
       try {
         const uid = currentAuthUser.uid;
         const newEarningBal = Number((Number(userData.earningBalance || 0) + plan.daily).toFixed(2));
@@ -2733,6 +3812,79 @@
         showToast('Wait 24 hours from your last claim (Server Time verified).', 'error');
       } finally {
         isClaimingTask = false;
+        if (currentTab === 'task') renderTaskTab();
+      }
+    }
+
+    async function claimAllTasks() {
+      if (!currentAuthUser || !userData || isClaimingTask) return;
+      const activeVips = Object.values(userData.activeVips || {});
+      const serverNow = getServerNow();
+
+      const readyItems = activeVips.filter(v => {
+        const plan = VIP_PLANS.find(p => p.id === v.vipId);
+        if (!plan) return false;
+        if (Number(v.daysClaimed || 0) >= plan.duration) return false;
+        const lastClaimTime = Number(itemLastClaim(v));
+        return lastClaimTime === 0 || (serverNow - lastClaimTime) >= ONE_DAY_MS;
+      });
+
+      if (readyItems.length === 0) {
+        showToast('No tasks ready to claim right now', 'error');
+        return;
+      }
+
+      isClaimingTask = true;
+      const btn = document.getElementById('task-claim-all-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Claiming...';
+      }
+
+      const uid = currentAuthUser.uid;
+      let claimedCount = 0;
+      let totalEarned = 0;
+
+      try {
+        await runDbTask(async () => {
+          for (const item of readyItems) {
+            const plan = VIP_PLANS.find(p => p.id === item.vipId);
+            if (!plan) continue;
+
+            const newEarningBal = Number((Number(userData.earningBalance || 0) + plan.daily).toFixed(2));
+            const updates = {};
+            updates[`users/${uid}/earningBalance`] = newEarningBal;
+            updates[`users/${uid}/lastAction`] = 'task_claim';
+            updates[`users/${uid}/lastClaimVipId`] = item.instanceId;
+            updates[`users/${uid}/activeVips/${item.instanceId}/daysClaimed`] = Number(item.daysClaimed || 0) + 1;
+            updates[`users/${uid}/activeVips/${item.instanceId}/lastClaimTime`] = firebase.database.ServerValue.TIMESTAMP;
+
+            try {
+              await db.ref().update(updates);
+              userData.earningBalance = newEarningBal;
+              item.daysClaimed = Number(item.daysClaimed || 0) + 1;
+              item.lastClaimTime = getServerNow();
+              claimedCount++;
+              totalEarned = Number((totalEarned + plan.daily).toFixed(2));
+            } catch (singleErr) {
+              console.warn('Skipped task during Claim All:', item.instanceId, singleErr);
+            }
+          }
+        });
+
+        if (claimedCount > 0) {
+          saveToLocalCache(uid);
+          renderActiveViewOnly();
+          showToast(`Claimed ${claimedCount} task${claimedCount > 1 ? 's' : ''}! Earned ${formatCurrency(totalEarned)}`);
+        } else {
+          showToast('Wait 24 hours from your last claim (Server Time verified).', 'error');
+        }
+      } catch (err) {
+        console.error('Claim all error:', err);
+        showToast('Failed to claim all tasks', 'error');
+      } finally {
+        isClaimingTask = false;
+        if (currentTab === 'task') renderTaskTab();
       }
     }
 
@@ -2890,7 +4042,8 @@
       if (!method) return;
 
       const amount = parseFloat(document.getElementById('withdraw-amount').value);
-      const account = document.getElementById('withdraw-account').value.trim();
+      const rawAccount = document.getElementById('withdraw-account').value.trim();
+      const account = rawAccount.toUpperCase().startsWith('PK') ? rawAccount.toUpperCase() : rawAccount;
       const earningBal = Number(userData.earningBalance || 0);
 
       if (isNaN(amount) || amount < MIN_WITHDRAW_RS) {
@@ -3026,9 +4179,23 @@
       navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(msg));
     }
 
+    function shareOnWhatsApp() {
+      const link = document.getElementById('invite-ref-link').textContent;
+      const text = `OnlineCash par rozana earning karein! EasyPaisa/JazzCash se asaan deposit aur daily withdraw.\n\nMere link se join karein:\n${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
     // ==================== TARGETED TAB RENDERING ====================
     function renderActiveViewOnly() {
       if (!userData) return;
+      if (!document.getElementById('page-spin').classList.contains('hidden')) {
+        renderSpinPage();
+        return;
+      }
+      if (!document.getElementById('page-rewards').classList.contains('hidden')) {
+        renderRewardsPage();
+        return;
+      }
       if (!document.getElementById('page-history').classList.contains('hidden')) {
         renderHistoryTab();
         return;
@@ -3053,6 +4220,57 @@
       document.getElementById('home-earning-balance').textContent = formatCurrency(earningBal);
       document.getElementById('home-deposit-balance').textContent = formatCurrency(depositBal);
 
+      const verifiedTotal = Number(userData.verifiedDepositTotal || 0);
+      const claimedMap = userData.claimedDepositRewards || {};
+      const readyCount = DEPOSIT_REWARDS.filter(r => verifiedTotal >= r.deposit && claimedMap[String(r.id)] !== true).length;
+      const claimedCount = DEPOSIT_REWARDS.filter(r => claimedMap[String(r.id)] === true).length;
+
+      const idleCard = document.getElementById('home-idle-deposit-card');
+      const affordablePlans = VIP_PLANS.filter(p =>
+        depositBal >= p.investment && (!p.oneTime || !isLimitedVipActivated(p.id))
+      );
+      if (affordablePlans.length > 0) {
+        const bestPlan = affordablePlans[affordablePlans.length - 1];
+        document.getElementById('home-idle-title').textContent = `${formatAmountCompact(depositBal)} Ready in Deposit Balance`;
+        document.getElementById('home-idle-subtitle').textContent = `Activate ${bestPlan.name} & earn ${formatAmountCompact(bestPlan.daily)}/day`;
+        idleCard.classList.remove('hidden');
+      } else {
+        idleCard.classList.add('hidden');
+      }
+
+      const nextTier = DEPOSIT_REWARDS.find(r => verifiedTotal < r.deposit);
+      const rewardSubEl = document.getElementById('home-rewards-subtitle');
+      const rewardPillEl = document.getElementById('home-rewards-pill');
+      const rewardBarEl = document.getElementById('home-rewards-progress-bar');
+
+      if (readyCount > 0) {
+        rewardSubEl.textContent = `${readyCount} Reward${readyCount > 1 ? 's' : ''} Ready to Claim!`;
+        rewardSubEl.className = 'text-xs font-bold text-emerald-600 mt-0.5 truncate';
+        rewardPillEl.textContent = 'Claim';
+        rewardPillEl.className = 'px-5 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-500 text-white text-xs font-bold shadow-sm shadow-teal-600/20 shrink-0';
+        if (rewardBarEl) rewardBarEl.style.width = '100%';
+      } else if (claimedCount === DEPOSIT_REWARDS.length) {
+        rewardSubEl.textContent = 'All 18 Rewards Claimed';
+        rewardSubEl.className = 'text-xs font-semibold text-teal-600 mt-0.5 truncate';
+        rewardPillEl.textContent = 'View';
+        rewardPillEl.className = 'px-5 py-2.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200/80 shrink-0';
+        if (rewardBarEl) rewardBarEl.style.width = '100%';
+      } else if (nextTier) {
+        const needed = Number((nextTier.deposit - verifiedTotal).toFixed(2));
+        const pct = Math.min(100, Math.round((verifiedTotal / nextTier.deposit) * 100));
+        rewardSubEl.textContent = `Deposit ${formatAmountCompact(needed)} more for +${formatAmountCompact(nextTier.reward)}`;
+        rewardSubEl.className = 'text-xs font-semibold text-amber-600 mt-0.5 truncate';
+        rewardPillEl.textContent = 'Open';
+        rewardPillEl.className = 'px-5 py-2.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200/80 shrink-0';
+        if (rewardBarEl) rewardBarEl.style.width = `${pct}%`;
+      } else {
+        rewardSubEl.textContent = 'Earn up to Rs. 30,000 Bonus';
+        rewardSubEl.className = 'text-xs font-semibold text-amber-600 mt-0.5 truncate';
+        rewardPillEl.textContent = 'Open';
+        rewardPillEl.className = 'px-5 py-2.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200/80 shrink-0';
+        if (rewardBarEl) rewardBarEl.style.width = '0%';
+      }
+
       const homePlansEl = document.getElementById('home-active-plans');
       if (activeVips.length === 0) {
         homePlansEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No active VIP plans</p>`;
@@ -3073,14 +4291,140 @@
       }
     }
 
+    function renderSpinPage() {
+      if (!userData || !currentAuthUser) return;
+      document.getElementById('spin-deposit-balance').textContent = formatCurrency(userData.depositBalance || 0);
+      document.getElementById('spin-earning-balance').textContent = formatCurrency(userData.earningBalance || 0);
+
+      const btn = document.getElementById('spin-start-btn');
+      if (btn && !isSpinning) {
+        btn.disabled = false;
+        btn.textContent = `Spin Now — Rs. ${SPIN_COST_RS}`;
+      }
+
+      const histEl = document.getElementById('spin-recent-list');
+      const list = getLocalSpinHistory(currentAuthUser.uid);
+      if (list.length === 0) {
+        histEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No spins yet</p>`;
+      } else {
+        histEl.innerHTML = list.map(s => `
+          <div class="py-2.5 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">${formatDateTime(s.at)}</span>
+            <span class="font-display font-extrabold ${s.prize > 0 ? 'text-emerald-600' : 'text-slate-400'}">
+              ${s.prize > 0 ? `+${formatAmountCompact(s.prize)}` : 'Rs. 0'}
+            </span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderRewardsPage() {
+      const verifiedTotal = Number(userData.verifiedDepositTotal || 0);
+      const claimedMap = userData.claimedDepositRewards || {};
+
+      let claimedCount = 0;
+      let earnedTotal = 0;
+      let readyCount = 0;
+      let readyRewardRs = 0;
+      DEPOSIT_REWARDS.forEach(r => {
+        if (claimedMap[String(r.id)] === true) {
+          claimedCount++;
+          earnedTotal += r.reward;
+        } else if (verifiedTotal >= r.deposit) {
+          readyCount++;
+          readyRewardRs += r.reward;
+        }
+      });
+
+      document.getElementById('rewards-total-deposited').textContent = formatCurrency(verifiedTotal);
+      document.getElementById('rewards-claimed-count').textContent = `${claimedCount} / ${DEPOSIT_REWARDS.length}`;
+      document.getElementById('rewards-earned-total').textContent = formatCurrency(earnedTotal);
+
+      const claimAllCard = document.getElementById('rewards-claim-all-card');
+      const claimAllBtn = document.getElementById('rewards-claim-all-btn');
+      if (readyCount > 0) {
+        claimAllCard.classList.remove('hidden');
+        document.getElementById('rewards-ready-title').textContent = `${readyCount} Reward${readyCount > 1 ? 's' : ''} Unlocked`;
+        document.getElementById('rewards-ready-subtitle').textContent = `${formatCurrency(readyRewardRs)} Claimable`;
+        claimAllBtn.disabled = false;
+        claimAllBtn.textContent = 'Claim All';
+      } else {
+        claimAllCard.classList.add('hidden');
+      }
+
+      document.getElementById('rewards-list').innerHTML = DEPOSIT_REWARDS.map(tier => {
+        const isClaimed = claimedMap[String(tier.id)] === true;
+        const isUnlocked = verifiedTotal >= tier.deposit;
+        const pct = Math.min(100, Math.round((verifiedTotal / tier.deposit) * 100));
+
+        let btnHtml = '';
+        if (isClaimed) {
+          btnHtml = `
+            <span class="px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold shrink-0 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+              Claimed
+            </span>
+          `;
+        } else if (isUnlocked) {
+          btnHtml = `
+            <button data-reward-btn="${tier.id}" onclick="claimDepositReward(${tier.id})"
+              class="px-5 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-500 text-white text-xs font-extrabold shadow-md shadow-teal-600/20 hover:opacity-95 active:scale-95 transition shrink-0">
+              Claim
+            </button>
+          `;
+        } else {
+          btnHtml = `
+            <span class="px-4 py-2 rounded-full bg-slate-100 text-slate-400 text-xs font-bold shrink-0">
+              Locked
+            </span>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-[22px] p-4 border ${isClaimed ? 'border-emerald-200/80' : isUnlocked ? 'border-teal-300 shadow-sm' : 'border-teal-900/5'} shadow-xs">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl ${isClaimed ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : isUnlocked ? 'bg-teal-600 text-white border-teal-600' : 'bg-amber-50 text-amber-700 border-amber-200/70'} border flex items-center justify-center font-display text-xs font-extrabold shrink-0">
+                  #${tier.id}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-extrabold text-slate-900 truncate">Deposit ${formatAmountCompact(tier.deposit)}</p>
+                  <p class="font-display text-xs font-extrabold ${isClaimed ? 'text-emerald-600' : 'text-teal-700'} mt-0.5">
+                    Reward: +${formatAmountCompact(tier.reward)}
+                  </p>
+                </div>
+              </div>
+              ${btnHtml}
+            </div>
+            <div class="mt-3">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-slate-400 mb-1">
+                <span>Progress: ${formatAmountCompact(Math.min(verifiedTotal, tier.deposit))} / ${formatAmountCompact(tier.deposit)}</span>
+                <span class="${isUnlocked ? 'text-emerald-600 font-bold' : ''}">${pct}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${isClaimed ? 'bg-emerald-500' : isUnlocked ? 'bg-teal-500' : 'bg-amber-400'}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderTaskTab() {
       const activeVips = Object.values(userData.activeVips || {}).sort((a, b) => (b.purchasedAt || 0) - (a.purchasedAt || 0));
       const serverNow = getServerNow();
       const taskBadge = document.getElementById('task-count-badge');
       const taskList = document.getElementById('task-list');
+      const claimAllCard = document.getElementById('task-claim-all-card');
+      const claimAllBtn = document.getElementById('task-claim-all-btn');
+      const readyTitle = document.getElementById('task-ready-title');
+      const readySubtitle = document.getElementById('task-ready-subtitle');
       taskBadge.textContent = `${activeVips.length} Active`;
 
       if (activeVips.length === 0) {
+        claimAllCard.classList.add('hidden');
         taskList.innerHTML = `
           <div class="bg-white rounded-[24px] p-6 border border-teal-900/5 text-center shadow-sm">
             <p class="text-sm font-bold text-slate-700 mb-3">No Active VIP Tasks</p>
@@ -3090,6 +4434,31 @@
           </div>
         `;
       } else {
+        let readyCount = 0;
+        let readyTotalRs = 0;
+        activeVips.forEach(v => {
+          const plan = VIP_PLANS.find(p => p.id === v.vipId);
+          if (!plan) return;
+          if (Number(v.daysClaimed || 0) >= plan.duration) return;
+          const lastClaimTime = Number(itemLastClaim(v));
+          if (lastClaimTime === 0 || (serverNow - lastClaimTime) >= ONE_DAY_MS) {
+            readyCount++;
+            readyTotalRs += plan.daily;
+          }
+        });
+
+        claimAllCard.classList.remove('hidden');
+        if (readyCount > 0) {
+          readyTitle.textContent = `${readyCount} Task${readyCount > 1 ? 's' : ''} Ready`;
+          readySubtitle.textContent = `${formatCurrency(readyTotalRs)} Claimable`;
+          claimAllBtn.disabled = false;
+          claimAllBtn.textContent = 'Claim All';
+        } else {
+          readyTitle.textContent = '0 Tasks Ready';
+          readySubtitle.textContent = 'All active tasks claimed';
+          claimAllBtn.disabled = true;
+          claimAllBtn.textContent = 'All Claimed';
+        }
         taskList.innerHTML = activeVips.map(v => {
           const plan = VIP_PLANS.find(p => p.id === v.vipId);
           if (!plan) return '';
@@ -3141,9 +4510,26 @@
     }
 
     function renderVipTab() {
-      if (vipCardsRendered) return;
-      vipCardsRendered = true;
-      document.getElementById('vip-list').innerHTML = VIP_PLANS.map(plan => `
+      const activeCounts = {};
+      Object.values(userData.activeVips || {}).forEach(v => {
+        const id = Number(v.vipId);
+        activeCounts[id] = (activeCounts[id] || 0) + 1;
+      });
+
+      document.getElementById('vip-list').innerHTML = VIP_PLANS.map(plan => {
+        const isAlreadyUsed = plan.oneTime && isLimitedVipActivated(plan.id);
+        const activeCount = activeCounts[plan.id] || 0;
+        const totalReturn = Number((plan.daily * plan.duration).toFixed(2));
+        const netProfit = Number((totalReturn - plan.investment).toFixed(2));
+        const recoveryDays = Math.ceil(plan.investment / plan.daily);
+        const activeBadge = activeCount > 0
+          ? `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200/70 text-[10px] font-extrabold">Active: ${activeCount}x</span>`
+          : '';
+        const limitBadge = plan.oneTime
+          ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">1-Time Only</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Unlimited</span>`;
+
+        return `
         <div class="bg-white rounded-[26px] border ${plan.borderCol} overflow-hidden shadow-sm">
           <div class="bg-gradient-to-r ${plan.headerBg} px-4 py-3.5 flex items-center justify-between text-white">
             <div class="flex items-center gap-2">
@@ -3161,7 +4547,7 @@
           </div>
 
           <div class="p-4">
-            <div class="grid grid-cols-2 gap-3 mb-3.5">
+            <div class="grid grid-cols-2 gap-3 mb-3">
               <div class="${plan.softBg} rounded-2xl p-3">
                 <span class="text-[11px] font-semibold text-slate-500 block mb-0.5">Investment</span>
                 <span class="font-display text-base font-extrabold text-slate-900">${formatAmountCompact(plan.investment)}</span>
@@ -3172,18 +4558,38 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 px-1 pb-3.5 mb-3.5 border-b border-dashed border-slate-200">
-              <span>Duration: <strong class="text-slate-800">${plan.duration} Days</strong></span>
-              <span>Referral Earning: <strong class="text-slate-800">${plan.referral}%</strong></span>
+            <div class="grid grid-cols-3 gap-2 rounded-xl bg-[#f7faf9] border border-slate-100 p-2.5 mb-3 text-center">
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block">Total Return</span>
+                <span class="font-display text-xs font-extrabold text-slate-800">${formatAmountCompact(totalReturn)}</span>
+              </div>
+              <div class="border-x border-slate-200/70">
+                <span class="text-[10px] font-semibold text-slate-400 block">Net Profit</span>
+                <span class="font-display text-xs font-extrabold text-emerald-600">+${formatAmountCompact(netProfit)}</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block">Recovery</span>
+                <span class="font-display text-xs font-extrabold text-teal-700">~${recoveryDays} Days</span>
+              </div>
             </div>
 
-            <button onclick="investVip(${plan.id})"
-              class="w-full py-3 rounded-2xl ${plan.btnBg} text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition">
-              Invest ${formatAmountCompact(plan.investment)}
+            <div class="flex items-center justify-between px-1 mb-3.5">
+              <div class="flex items-center gap-1.5">${limitBadge}</div>
+              <div>${activeBadge}</div>
+            </div>
+
+            <button data-vip-btn="${plan.id}" onclick="investVip(${plan.id})" ${isAlreadyUsed ? 'disabled' : ''}
+              class="w-full py-3 rounded-2xl text-xs font-extrabold transition ${
+                isAlreadyUsed
+                  ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                  : `${plan.btnBg} text-white shadow-md active:scale-[0.99]`
+              }">
+              ${isAlreadyUsed ? 'Already Activated (Limit: 1)' : `Invest ${formatAmountCompact(plan.investment)}`}
             </button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function renderWithdrawTab() {
@@ -3196,7 +4602,7 @@
           class="w-full bg-white border border-teal-900/5 ${withdrawLocked ? 'opacity-60' : 'hover:border-teal-300'} rounded-[22px] p-3.5 flex items-center justify-between shadow-sm active:scale-[0.99] transition text-left">
           <div class="flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-xs shrink-0 flex items-center justify-center">
-              <img src="${m.logo}" loading="lazy" alt="${m.name}" class="w-full h-full object-cover" />
+              <img src="${m.logo}" loading="lazy" decoding="async" alt="${m.name}" class="w-full h-full object-cover" />
             </div>
             <span class="text-sm font-extrabold text-slate-900">${m.name}</span>
           </div>
@@ -3287,7 +4693,7 @@
             <div class="py-3.5 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-white border border-slate-100 overflow-hidden shadow-xs shrink-0 flex items-center justify-center">
-                  <img src="${logo}" loading="lazy" alt="${methodName}" class="w-full h-full object-cover" />
+                  <img src="${logo}" loading="lazy" decoding="async" alt="${methodName}" class="w-full h-full object-cover" />
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-bold text-slate-900 truncate">${methodName} Deposit</p>
