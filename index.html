@@ -1241,11 +1241,11 @@
     ];
 
     const WITHDRAW_METHODS = [
-      { id: 'easypaisa', name: 'Easypaisa', logo: 'https://i.ibb.co/0jm7Yjt9/Screenshot-20261115-141929.png' },
-      { id: 'jazzcash',  name: 'Jazzcash',  logo: 'https://i.ibb.co/zWpR5P3t/Screenshot-20261115-141957.png' },
-      { id: 'nayapay',   name: 'Nayapay',   logo: 'https://i.ibb.co/6cFHT99p/Screenshot-20261115-142024.png' },
-      { id: 'sadapay',   name: 'Sadapay',   logo: 'https://i.ibb.co/zVg14pYg/IMG-e431ae6f-d0f5-4b7a-a2db-bf7d7107f183.png' },
-      { id: 'upaisa',    name: 'Upaisa',    logo: 'https://i.ibb.co/93VVdBQg/Screenshot-20261115-142047.png' }
+      { id: 'easypaisa', name: 'Easypaisa', logo: 'https://i.ibb.co/0jm7Yjt9/Screenshot-20261115-141929.png', locked: false },
+      { id: 'jazzcash',  name: 'Jazzcash',  logo: 'https://i.ibb.co/zWpR5P3t/Screenshot-20261115-141957.png', locked: true },
+      { id: 'nayapay',   name: 'Nayapay',   logo: 'https://i.ibb.co/6cFHT99p/Screenshot-20261115-142024.png', locked: true },
+      { id: 'sadapay',   name: 'Sadapay',   logo: 'https://i.ibb.co/zVg14pYg/IMG-e431ae6f-d0f5-4b7a-a2db-bf7d7107f183.png', locked: true },
+      { id: 'upaisa',    name: 'Upaisa',    logo: 'https://i.ibb.co/93VVdBQg/Screenshot-20261115-142047.png', locked: true }
     ];
 
     const METHOD_LOGO_MAP = {
@@ -3969,6 +3969,7 @@
 
       const method = WITHDRAW_METHODS.find(m => m.id === methodId);
       if (!method) return;
+      if (method.locked) { showToast(`${method.name} is currently locked. Please use Easypaisa.`, 'warning'); return; }
 
       selectedWithdrawMethodId = methodId;
       document.getElementById('page-withdraw').classList.add('hidden');
@@ -4040,7 +4041,7 @@
       }
 
       const method = WITHDRAW_METHODS.find(m => m.id === selectedWithdrawMethodId);
-      if (!method) return;
+      if (!method || method.locked) { showToast('This withdraw method is currently locked. Please use Easypaisa.', 'error'); return; }
 
       const amount = parseFloat(document.getElementById('withdraw-amount').value);
       const rawAccount = document.getElementById('withdraw-account').value.trim();
@@ -4596,24 +4597,35 @@
     function renderWithdrawTab() {
       document.getElementById('withdraw-earning-balance').textContent = formatCurrency(userData.earningBalance || 0);
       updateWithdrawTabBanners();
-      const withdrawLocked = !isWithdrawWindowOpen() || hasPendingWithdraw() || isDailyWithdrawLimitReached();
-
-      document.getElementById('withdraw-methods-list').innerHTML = WITHDRAW_METHODS.map(m => `
+      const globalLocked = !isWithdrawWindowOpen() || hasPendingWithdraw() || isDailyWithdrawLimitReached() || !hasAnyActiveVip();
+      document.getElementById('withdraw-methods-list').innerHTML = WITHDRAW_METHODS.map(m => {
+        const isMethodLocked = Boolean(m.locked);
+        const isDimmed = globalLocked || isMethodLocked;
+        return `
         <button onclick="openWithdrawForm('${m.id}')"
-          class="w-full bg-white border border-teal-900/5 ${withdrawLocked ? 'opacity-60' : 'hover:border-teal-300'} rounded-[22px] p-3.5 flex items-center justify-between shadow-sm active:scale-[0.99] transition text-left">
+          class="w-full bg-white border border-teal-900/5 ${isMethodLocked ? 'opacity-65 cursor-not-allowed' : isDimmed ? 'opacity-60 active:scale-[0.99]' : 'hover:border-teal-300 active:scale-[0.99]'} rounded-[22px] p-3.5 flex items-center justify-between shadow-sm transition text-left">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-xs shrink-0 flex items-center justify-center">
+            <div class="w-11 h-11 rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-xs shrink-0 flex items-center justify-center ${isMethodLocked ? 'grayscale' : ''}">
               <img src="${m.logo}" loading="lazy" decoding="async" alt="${m.name}" class="w-full h-full object-cover" />
             </div>
-            <span class="text-sm font-extrabold text-slate-900">${m.name}</span>
+            <div>
+              <span class="text-sm font-extrabold ${isMethodLocked ? 'text-slate-500' : 'text-slate-900'} block">${m.name}</span>
+              ${isMethodLocked ? `<span class="text-[10px] font-bold text-rose-500">Currently unavailable</span>` : `<span class="text-[10px] font-bold text-emerald-600">Available</span>`}
+            </div>
           </div>
-          <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-            </svg>
-          </div>
-        </button>
-      `).join('');
+          ${isMethodLocked
+            ? `<span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-500 text-[10px] font-extrabold flex items-center gap-1 shrink-0">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                Locked
+              </span>`
+            : `<div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+              </div>`
+          }
+        </button>`;
+      }).join('');
     }
 
     function renderInviteTab() {
