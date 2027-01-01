@@ -4597,7 +4597,7 @@
     function renderWithdrawTab() {
       document.getElementById('withdraw-earning-balance').textContent = formatCurrency(userData.earningBalance || 0);
       updateWithdrawTabBanners();
-      const globalLocked = !isWithdrawWindowOpen() || hasPendingWithdraw() || isDailyWithdrawLimitReached() || !hasAnyActiveVip();
+      const globalLocked = !isWithdrawWindowOpen() || hasPendingWithdraw() || isDailyWithdrawLimitReached();
       document.getElementById('withdraw-methods-list').innerHTML = WITHDRAW_METHODS.map(m => {
         const isMethodLocked = Boolean(m.locked);
         const isDimmed = globalLocked || isMethodLocked;
